@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery | M.A.T.E. Lab</title>
+<meta name="description" content="Images and movies from M.A.T.E. Lab's transmission electron microscopes, and photos of lab life.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.gal{columns:3 280px;column-gap:16px}
+.gal figure{break-inside:avoid;margin:0 0 16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gal button{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
+.gal img,.gal video{width:100%;display:block}
+.gal figcaption{padding:12px 14px;font-size:14px;color:var(--mut)}
+.gal figcaption a{font-weight:600}
+dialog{border:0;padding:0;background:#000;max-width:min(1200px,96vw);max-height:92vh;border-radius:10px}
+dialog::backdrop{background:#000d}
+dialog img{display:block;max-width:100%;max-height:84vh;margin:auto}
+dialog p{color:#dfe6f0;font-size:14px;margin:0;padding:10px 14px}
+dialog form{position:absolute;top:8px;right:8px}
+dialog form button{width:44px;height:44px;border-radius:50%;border:0;background:#fffc;font-size:20px;cursor:pointer}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header id="site-h"></header>
+<section class="pt"><div class="wrap"><h1>Gallery</h1><p>Images and movies from our microscopes, and moments from lab life.</p></div></section>
+<section class="band"><div class="wrap">
+<h2>From the microscope</h2>
+<div class="gal" id="gal"></div>
+<h2 style="margin-top:40px">Lab life</h2>
+<div class="empty">Photos from conferences, workshops and lab events will appear here.</div>
+</div></section>
+<dialog id="dl"><form method="dialog"><button aria-label="Close">✕</button></form><img id="dli" alt=""><p id="dlc"></p></dialog>
+<footer id="site-f"></footer>
+<script src="assets/site.js"></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M=window.MEDIA;
+/* [image, caption, DOI or '' , 'vid' for movies] */
+const G=[
+['assets/media/2021_NPGAsia_skyrmion_2x.mp4','Lorentz TEM movie of a dense Néel-type skyrmion lattice (2× speed). NPG Asia Materials (2021)','10.1038/s41427-020-00270-z','vid'],
+['assets/media/2024_EES_highlight.webp','LSM/YSZ interface in a solid oxide electrolysis cell with strain maps. Energy & Environmental Science (2024)','10.1039/d4ee00896k'],
+[M.g_lao_sto,'LaAlO₃/SrTiO₃ heterostructure. Applied Microscopy 51, 1 (2021)',''],
+['assets/media/2026_AdvSci_highlight.webp','SEM and EDS maps of a degraded SOFC air electrode. Advanced Science (2026)','10.1002/advs.202516807'],
+[M.g_graphene,'CVD graphene grain map by dark-field TEM. Applied Microscopy 45 (2015)',''],
+['assets/media/2025_ACSNano_highlight.webp','Nanocatalysts on a GDC electrolyte: STEM, EDS and EELS. ACS Nano (2025)','10.1021/acsnano.5c04851'],
+[M.g_ndfeb,'Magnetic defects in Nd₂Fe₁₄B. Materials Today Quantum 4, 100017 (2024)',''],
+['assets/media/2021_ActaMat_highlight.webp','Strain maps of L2₁ precipitates in Al-Cr-Fe-Ni-Ti alloys. Acta Materialia (2021)','10.1016/j.actamat.2021.116890'],
+[M.g_hea,'High-entropy alloy, high-resolution TEM',''],
+['assets/media/2025_npjComp_highlight.webp','Machine-learning phase and orientation maps of Y:HfO₂. npj Computational Materials (2025)','10.1038/s41524-025-01865-2'],
+[M.g_bi2te3,'Bi₂Te₃ at atomic resolution',''],
+[M.g_nano,'“NANO” written with an electron beam. RSC Advances 7, 40279 (2017)','']];
+document.getElementById('gal').innerHTML=G.map(([u,c,d,t],i)=>`<figure>${t=='vid'?`<video autoplay muted loop playsinline aria-label="${esc(c)}"><source src="${esc(u)}" type="video/mp4"></video>`:`<button data-i="${i}" aria-label="Enlarge: ${esc(c)}"><img src="${esc(u)}" alt="${esc(c)}" loading="lazy"></button>`}<figcaption>${esc(c)}${d?` <a href="https://doi.org/${esc(d)}" target="_blank" rel="noopener">Paper</a>`:''}</figcaption></figure>`).join('');
+const dl=document.getElementById('dl');
+document.getElementById('gal').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const g=G[b.dataset.i];document.getElementById('dli').src=g[0];document.getElementById('dli').alt=g[1];document.getElementById('dlc').textContent=g[1];dl.showModal()});
+dl.addEventListener('click',e=>{if(e.target==dl)dl.close()});
+}
+</script>
+</body>
+</html>

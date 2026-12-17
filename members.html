@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Members | M.A.T.E. Lab</title>
+<meta name="description" content="Researchers and students of M.A.T.E. Lab at KIST.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.mem .card .ph{aspect-ratio:1;background:var(--soft)}
+.mem .role{color:var(--red);font-weight:600;font-size:14px;margin-top:4px}
+.mem ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--mut)}
+.mem .ri{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.mem .ri span{font-size:13px;background:var(--soft);border-radius:4px;padding:2px 8px}
+.pi{display:flex;gap:20px;align-items:center;padding:20px;border:1px solid var(--line);border-radius:12px;margin-bottom:28px}
+.pi img{width:96px;height:96px;border-radius:50%;object-fit:cover;background:var(--soft)}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header id="site-h"></header>
+<section class="pt"><div class="wrap"><h1>Members</h1><p>The people behind the microscopes: researchers and students working on operando TEM, energy materials and alloys.</p></div></section>
+<section class="band"><div class="wrap">
+<a class="pi" href="pi.html" style="text-decoration:none;color:inherit"><img data-m="pi" alt=""><div><div class="note" style="color:var(--red);font-weight:600;font-size:14px">Principal Investigator</div><h3 style="font-size:22px">Dr. Hye Jung Chang</h3><div class="note" style="font-size:14px">Principal Researcher, KIST · Associate Professor, UST</div></div></a>
+<h2>Current members</h2>
+<div class="mem" id="cur"></div>
+<h2 style="margin-top:48px">Alumni</h2>
+<div class="empty">Alumni list coming soon.</div>
+</div></section>
+<footer id="site-f"></footer>
+<script src="assets/site.js"></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Edit this list to add or move members. photo = key in MEDIA (assets/site.js) */
+const MEM=[
+{n:'Dr. Haneul Choi',photo:'m_choi_haneul',role:'Postdoctoral Researcher',lines:['Center for Hydrogen Energy Materials, KIST','Ph.D., Materials Science and Engineering, Yonsei University'],mail:'chn@kist.re.kr',ri:['S/TEM','Operando TEM','Solid oxide cells','Thin films']},
+{n:'Jin Hyeong Choi',photo:'m_choi_jinhyeong',role:'Ph.D. Candidate',lines:['Center for Hydrogen Energy Materials, KIST','Co-advisor: Prof. WooChul Jung, Seoul National University','M.S., Materials Science and Engineering, Dongguk University'],mail:'choi17@kist.re.kr',ri:['S/TEM','Operando TEM','Solid oxide cells']},
+{n:'Khalil Mansha',photo:'m_mansha',role:'M.S. Candidate',lines:['Division of Nano Convergence, University of Science and Technology (UST)','B.S., Materials Science and Engineering, University of Engineering and Technology, Lahore, Pakistan'],mail:'kahlilmansha@kist.re.kr',ri:['S/TEM','High-entropy alloys']}];
+const M=window.MEDIA;
+document.getElementById('cur').innerHTML=MEM.map(m=>`<div class="card"><div class="ph"><img src="${esc(M[m.photo]||'')}" alt="${esc(m.n)}" loading="lazy"></div><div class="tx"><h3>${esc(m.n)}</h3><div class="role">${esc(m.role)}</div><ul>${m.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><p style="font-size:14px"><a href="mailto:${esc(m.mail)}">${esc(m.mail)}</a></p><div class="ri">${m.ri.map(r=>`<span>${esc(r)}</span>`).join('')}</div></div></div>`).join('');
+}
+</script>
+</body>
+</html>

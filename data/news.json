@@ -1,0 +1,10 @@
+[
+ {"date":"2026-07-14","kind":"Patent","title":"Patent granted: automated SEM-EDS classification of particulate-matter particles","body":"Korean patent 10-2992923 classifies individual airborne particles by shape and chemistry.","link":"research.html#patents"},
+ {"date":"2026-01","kind":"Paper","title":"Why a short air outage can ruin a solid oxide fuel cell","body":"Published in Advanced Science: mechanisms behind catastrophic SOFC degradation when the air supply is interrupted.","link":"https://doi.org/10.1002/advs.202516807"},
+ {"date":"2025-12-23","kind":"Software","title":"Software registered: deep-learning dislocation analysis for TEM images","body":"An automated system that finds and analyses dislocations in TEM images.","link":"research.html#patents"},
+ {"date":"2025-05-30","kind":"Conference","title":"Korean Society of Microscopy spring meeting 2025","body":"Lab members presented at the 2025 KSM spring conference in Seoul.","link":""},
+ {"date":"2025-04-21","kind":"Award","title":"Dr. Hye Jung Chang receives the Minister's Award","body":"Awarded by the Ministry of Science and ICT, Korea.","link":"pi.html#awards"},
+ {"date":"2024-11","kind":"Award","title":"KIST Person of the Month","body":"Korea Institute of Science and Technology.","link":"pi.html#awards"},
+ {"date":"2023-12","kind":"Award","title":"Award of Excellence, International Federation of Societies for Microscopy","body":"","link":"pi.html#awards"},
+ {"date":"2023-10","kind":"Award","title":"Kim Yong Jin Award, Korean Institute of Metals and Materials","body":"","link":"pi.html#awards"}
+]
