@@ -83,7 +83,7 @@ function carousel(id,items,cls){
  el.addEventListener('focusin',()=>hover=true);el.addEventListener('focusout',()=>hover=false);
  el.addEventListener('keydown',e=>{if(e.key=='ArrowRight')el.scrollBy({left:300,behavior:'smooth'});if(e.key=='ArrowLeft')el.scrollBy({left:-300,behavior:'smooth'})});
  let pos=1;
- let last=performance.now();const SPEED=24; /* px per second */
+ let last=performance.now();const SPEED=32; /* px per second */
  const tick=(t=performance.now())=>{const dt=(t-last)/1000;last=t;const half=el.scrollWidth/2;
   if(Math.abs(el.scrollLeft-pos)>2)pos=el.scrollLeft; /* user scrolled or used the arrows */
   if(!paused&&!hover&&!dl.open&&!document.hidden){pos+=Math.min(dt,.1)*SPEED;el.scrollLeft=pos}

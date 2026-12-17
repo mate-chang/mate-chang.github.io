@@ -250,7 +250,7 @@ const PLAY='<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" 
 const paint=()=>{pb.innerHTML=paused?PLAY:PAUSE;pb.setAttribute('aria-label',paused?'Play highlights':'Pause highlights')};paint();
 pb.addEventListener('click',()=>{paused=!paused;paint()});
 h.addEventListener('mouseenter',()=>hover=true);h.addEventListener('mouseleave',()=>hover=false);h.addEventListener('focusin',()=>hover=true);h.addEventListener('focusout',()=>hover=false);
-let last=performance.now();const SPEED=24; /* px per second */
+let last=performance.now();const SPEED=32; /* px per second */
  const tick=(t=performance.now())=>{const dt=(t-last)/1000;last=t;const half=h.scrollWidth/2;if(Math.abs(h.scrollLeft-pos)>2)pos=h.scrollLeft;
  if(!paused&&!hover&&!document.hidden){pos+=Math.min(dt,.1)*SPEED;h.scrollLeft=pos}
  if(half&&pos>=half){pos-=half;h.scrollLeft=pos}if(half&&pos<=0){pos+=half;h.scrollLeft=pos}requestAnimationFrame(tick)};
