@@ -66,7 +66,7 @@ const G=[
 const GR=[['#fbfbfc','#efece8'],['#fbfbfc','#ecebf1'],['#fbfbfc','#e8edf2'],['#fbfbfc','#e9eeeb'],['#fbfbfc','#f0eee8'],['#fbfbfc','#eaecef']];
 /* Lab life photos: [image, caption]. */
 const LIFE=[];
-const card=(it,i,k,cls)=>{const [u,c,d,t]=it;const m=t=='vid'?`<video autoplay muted loop playsinline aria-hidden="true"><source src="${esc(u)}" type="video/mp4"></video>`:`<img src="${esc(u)}" alt="${esc(c)}" loading="lazy">`;
+const card=(it,i,k,cls)=>{const [u,c,d,t]=it;const m=t=='vid'?`<video autoplay muted loop playsinline aria-hidden="true"><source src="${esc(u)}" type="video/mp4"></video>`:`<img src="${esc(u)}" alt="${esc(c)}">`;
 return `<figure class="${cls}" style="--ga:${GR[i%6][0]};--gb:${GR[i%6][1]}"><button class="m" data-k="${k}" data-i="${i}" aria-label="Enlarge: ${esc(c)}">${m}</button><figcaption>${esc(c)}${d?` <a href="https://doi.org/${esc(d)}" target="_blank" rel="noopener">Paper</a>`:''}</figcaption></figure>`};
 const SETS={mic:G,life:LIFE};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -82,8 +82,14 @@ function carousel(id,items,cls){
  el.addEventListener('mouseenter',()=>hover=true);el.addEventListener('mouseleave',()=>hover=false);
  el.addEventListener('focusin',()=>hover=true);el.addEventListener('focusout',()=>hover=false);
  el.addEventListener('keydown',e=>{if(e.key=='ArrowRight')el.scrollBy({left:300,behavior:'smooth'});if(e.key=='ArrowLeft')el.scrollBy({left:-300,behavior:'smooth'})});
- let acc=0;const tick=()=>{const half=el.scrollWidth/2;if(!paused&&!hover&&!dl.open&&!document.hidden){acc+=.5;if(acc>=1){el.scrollLeft+=Math.floor(acc);acc%=1}}if(el.scrollLeft>=half)el.scrollLeft-=half;if(el.scrollLeft<=0&&half)el.scrollLeft+=half;requestAnimationFrame(tick)};
- requestAnimationFrame(()=>{el.scrollLeft=1;tick()});
+ let pos=1;
+ const tick=()=>{const half=el.scrollWidth/2;
+  if(Math.abs(el.scrollLeft-pos)>2)pos=el.scrollLeft; /* user scrolled or used the arrows */
+  if(!paused&&!hover&&!dl.open&&!document.hidden){pos+=.5;el.scrollLeft=pos}
+  if(half&&pos>=half){pos-=half;el.scrollLeft=pos}
+  if(half&&pos<=0){pos+=half;el.scrollLeft=pos}
+  requestAnimationFrame(tick)};
+ requestAnimationFrame(()=>{el.scrollLeft=pos;tick()});
 }
 const dl=document.getElementById('dl');
 carousel('mic',G,'');
