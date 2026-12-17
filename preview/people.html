@@ -8,7 +8,7 @@
 <meta name="description" content="The people of M.A.T.E. Lab at KIST: the principal investigator Dr. Hye Jung Chang, current members and alumni.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=7">
+<link rel="stylesheet" href="assets/site.css?v=8">
 <style>
 .prof{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .prof .ph{border-radius:28px;overflow:hidden;background:var(--soft);aspect-ratio:4/5}
@@ -26,7 +26,7 @@
 .tl b{display:block}.tl span{display:block;font-size:14px;color:var(--mut)}
 @media(max-width:760px){.prof{grid-template-columns:minmax(0,1fr)}.prof .ph{max-width:280px}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
 .pt{padding-bottom:8px}
-.prof{grid-template-columns:minmax(0,280px) minmax(0,1fr)!important}
+@media(min-width:761px){.prof{grid-template-columns:minmax(0,280px) minmax(0,1fr)}}
 .cols{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))!important}
 .aw{background:var(--card);border-radius:28px;padding:clamp(24px,3vw,40px);margin-top:clamp(24px,4vw,40px)}
 .aw .tl li.x{display:none}.aw.all .tl li.x{display:grid}
@@ -97,7 +97,7 @@
 <div class="at"><table><thead><tr><th>Name</th><th>Degree</th><th>Year</th><th>Research topic</th><th>Current position</th></tr></thead><tbody id="alu"></tbody></table></div>
 </div></section>
 <footer id="site-f"></footer>
-<script src="assets/site.js?v=7"></script>
+<script src="assets/site.js?v=8"></script>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
