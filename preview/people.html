@@ -79,7 +79,6 @@
 <div><h2>Experience</h2><ul class="tl" id="exp"></ul></div>
 <div><h2>Education</h2><ul class="tl" id="edu"></ul></div>
 </div>
-<div class="wrap aw" id="awards"><h2>Honors and awards</h2><ul class="tl" id="aw"></ul><button class="sm" id="awm" type="button" aria-expanded="false">Show all awards</button></div>
 </section>
 
 
@@ -102,20 +101,9 @@ const EXP=[
 ['2010 – 2018','Senior Researcher, Center for Advanced Analysis, KIST','Nanostructure analysis of structural, electronic and magnetic materials'],
 ['2008 – 2010','Postdoctoral Research Associate, Materials Science and Technology Division, Oak Ridge National Laboratory, USA','In-situ STM/STEM studies of ferroelectrics; atomic and electronic structure of multiferroic BiFeO₃ films']];
 const EDU=[['2008','Ph.D., Materials Science and Engineering','Yonsei University, Seoul'],['2004','M.S., Materials Science and Engineering','Yonsei University, Seoul'],['2002','B.S., Materials Science and Engineering','Yonsei University, Seoul']];
-const AW=[
-['Apr 2025','Minister’s Award','Ministry of Science and ICT, Korea'],
-['Nov 2024','KIST Person of the Month','Korea Institute of Science and Technology'],
-['Dec 2023','Award of Excellence','International Federation of Societies for Microscopy'],
-['Oct 2023','Kim Yong Jin Award','Korean Institute of Metals and Materials'],
-['Oct 2022','Outstanding Presentation Paper, 2021 Academic Conference','Korean Society for Atmospheric Environment'],
-['Nov 2020','Pioneers in Microscopy','Korean Society of Microscopy'],
-['Apr 2018','Young Scientist (Technology)','Korean Institute of Metals and Materials'],
-['Dec 2016','Best Lecture','University of Science and Technology, Korea'],
-['Oct 2010','Ceramographic Competition, First Place','MS&T Conference'],
-['Nov 2008','Best Poster','MRS Fall Meeting']];
+
 document.getElementById('exp').innerHTML=EXP.map(li).join('');
 document.getElementById('edu').innerHTML=EDU.map(li).join('');
-document.getElementById('aw').innerHTML=AW.map((a,i)=>li(a).replace('<li>',i>4?'<li class="x">':'<li>')).join('');
 /* Members: edit this list to add or move people. photo = key in MEDIA (assets/site.js) */
 const MEM=[
 {n:'Dr. Haneul Choi',photo:'m_choi_haneul',role:'Postdoctoral Researcher',lines:['Center for Hydrogen Energy Materials, KIST','Ph.D., Materials Science and Engineering, Yonsei University'],mail:'chn@kist.re.kr',ri:['S/TEM','Operando TEM','Solid oxide cells','Thin films']},
@@ -124,7 +112,6 @@ const MEM=[
 const M=window.MEDIA;
 document.getElementById('cur').innerHTML=MEM.map((m,i)=>`<article class="mc"><img src="${esc(M[m.photo]||'')}" alt="${esc(m.n)}" loading="lazy"><h3>${esc(m.n)}</h3><div class="role">${esc(m.role)}</div><div class="ri">${m.ri.map(r=>`<span>${esc(r)}</span>`).join('')}</div><a class="ml" href="mailto:${esc(m.mail)}">${esc(m.mail)}</a><button type="button" aria-expanded="false" aria-controls="md${i}">Details</button><ul id="md${i}" hidden>${m.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></article>`).join('');
 document.getElementById('cur').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const u=document.getElementById(b.getAttribute('aria-controls'));u.hidden=!u.hidden;b.setAttribute('aria-expanded',!u.hidden);b.textContent=u.hidden?'Details':'Close'});
-const awb=document.getElementById('awm');awb.addEventListener('click',()=>{const a=document.getElementById('awards').classList.toggle('all');awb.setAttribute('aria-expanded',a);awb.textContent=a?'Show fewer':'Show all awards'});
 
 }
 </script>
