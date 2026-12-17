@@ -9,7 +9,7 @@
 <meta name="description" content="The people of M.A.T.E. Lab at KIST: the principal investigator Dr. Hye Jung Chang, current members and alumni.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=2">
 <style>
 .prof{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .prof .ph{border-radius:28px;overflow:hidden;background:var(--soft);aspect-ratio:4/5}
@@ -35,7 +35,7 @@
 .mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media(max-width:900px){.mem{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.mem{grid-template-columns:minmax(0,1fr)}}
-.mc{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:28px 22px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;transition:transform .25s,box-shadow .25s}
+.mc{background:var(--card);border:1px solid color-mix(in srgb,var(--line) 55%,transparent);border-radius:var(--r);box-shadow:var(--shadow);padding:28px 22px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;transition:transform .25s,box-shadow .25s}
 .mc:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.12)}
 .mc img{width:112px;height:112px;border-radius:50%;object-fit:cover;background:var(--soft);box-shadow:0 0 0 4px var(--soft)}
 .mc h3{font-size:18px;margin-top:16px}
@@ -91,7 +91,7 @@
 <div class="empty">Alumni list coming soon.</div>
 </div></section>
 <footer id="site-f"></footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=2"></script>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
