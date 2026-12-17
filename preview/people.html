@@ -37,7 +37,8 @@
 @media(max-width:560px){.mem{grid-template-columns:minmax(0,1fr)}}
 .mc{background:var(--card);border:1px solid color-mix(in srgb,var(--line) 55%,transparent);border-radius:var(--r);box-shadow:var(--shadow);padding:28px 22px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;transition:transform .25s,box-shadow .25s}
 .mc:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.12)}
-.mc img{width:168px;height:168px;border-radius:50%;object-fit:cover;background:var(--soft);box-shadow:0 0 0 4px var(--soft)}
+.mc .pf{width:min(240px,100%);aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--soft);box-shadow:0 0 0 5px var(--soft)}
+.mc .pf img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(1.3);transform-origin:50% 22%;display:block}
 .mc h3{font-size:18px;margin-top:16px}
 .mc .role{font-size:14px;color:var(--mut);margin-top:4px}
 .mc .ri{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
@@ -120,7 +121,7 @@ const MEM=[
 const ALUMNI=[];
 document.getElementById('alu').innerHTML=ALUMNI.length?ALUMNI.slice().sort((a,b)=>b.y-a.y).map(a=>`<tr><td>${esc(a.n)}</td><td>${esc(a.d)}</td><td>${esc(a.y)}</td><td>${esc(a.t)}</td><td>${esc(a.p||'-')}</td></tr>`).join(''):'<tr><td class="e" colspan="5">Alumni will be listed here.</td></tr>';
 const M=window.MEDIA;
-document.getElementById('cur').innerHTML=MEM.map((m,i)=>`<article class="mc"><img src="${esc(M[m.photo]||'')}" alt="${esc(m.n)}" loading="lazy"><h3>${esc(m.n)}</h3><div class="role">${esc(m.role)}</div><div class="ri">${m.ri.map(r=>`<span>${esc(r)}</span>`).join('')}</div><a class="ml" href="mailto:${esc(m.mail)}">${esc(m.mail)}</a><button type="button" aria-expanded="false" aria-controls="md${i}">Details</button><ul id="md${i}" hidden>${m.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></article>`).join('');
+document.getElementById('cur').innerHTML=MEM.map((m,i)=>`<article class="mc"><div class="pf"><img src="${esc(M[m.photo]||'')}" alt="${esc(m.n)}" loading="lazy"></div><h3>${esc(m.n)}</h3><div class="role">${esc(m.role)}</div><div class="ri">${m.ri.map(r=>`<span>${esc(r)}</span>`).join('')}</div><a class="ml" href="mailto:${esc(m.mail)}">${esc(m.mail)}</a><button type="button" aria-expanded="false" aria-controls="md${i}">Details</button><ul id="md${i}" hidden>${m.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></article>`).join('');
 document.getElementById('cur').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const u=document.getElementById(b.getAttribute('aria-controls'));u.hidden=!u.hidden;b.setAttribute('aria-expanded',!u.hidden);b.textContent=u.hidden?'Details':'Close'});
 
 }
