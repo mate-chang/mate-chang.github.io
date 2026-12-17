@@ -1,6 +1,6 @@
 /* M.A.T.E. Lab - shared styles. Light by default; visitors can switch to dark (navy) with the header button. */
-:root{color-scheme:light;--bg:light-dark(#ffffff,#0b1220);--soft:light-dark(#f5f5f7,#121b2d);--card:light-dark(#ffffff,#172238);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#6e6e73,#a3acbd);--line:light-dark(#d2d2d7,#27324a);--blue:light-dark(#0066cc,#5aa9ff);--red:light-dark(#d70015,#ff6b6b);--shadow:light-dark(0 2px 14px rgba(0,0,0,.07),0 2px 14px rgba(0,0,0,.35));--hdr:light-dark(rgba(255,255,255,.8),rgba(11,18,32,.8));--r:22px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#ffffff;--soft:#f5f5f7;--card:#ffffff;--ink:#1d1d1f;--mut:#6e6e73;--line:#d2d2d7;--blue:#0066cc;--red:#d70015;--shadow:0 2px 14px rgba(0,0,0,.07);--hdr:rgba(255,255,255,.8);--r:22px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1220;--soft:#121b2d;--card:#172238;--ink:#f5f5f7;--mut:#a3acbd;--line:#27324a;--blue:#5aa9ff;--red:#ff6b6b;--shadow:0 2px 14px rgba(0,0,0,.35);--hdr:rgba(11,18,32,.8)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:128px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
@@ -31,8 +31,8 @@ img{max-width:100%}
 .sh nav a{color:var(--ink);opacity:.85;font-size:19px;padding:12px 18px;border-radius:999px}
 .sh nav a:hover{opacity:1;text-decoration:none;background:var(--soft)}
 .sh nav a.on{opacity:1;font-weight:600;background:var(--soft)}
-.sh .tg,.sh .mn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:54px;height:50px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
-.sh .tg:hover,.sh .mn:hover{background:var(--soft)}
+.sh .tg,.sh .mn,.sh .lg{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:54px;height:50px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.sh .tg:hover,.sh .mn:hover,.sh .lg:hover{background:var(--soft)}
 .sh .tg svg{width:24px;height:24px}
 .sh .mn{display:none}
 @media(max-width:1020px){.sh .mn{display:inline-flex}.sh nav{display:none;position:absolute;top:112px;left:0;right:0;flex-direction:column;background:var(--bg);padding:8px max(4vw,16px) 16px;border-bottom:1px solid var(--line)}.sh nav.open{display:flex}.sh nav a{font-size:17px;padding:12px}}
@@ -66,3 +66,7 @@ img{max-width:100%}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:1320px){.sh nav a{font-size:18px;padding:10px 12px}.sh .logo span{max-width:330px}}
 @media(max-width:560px){.sh .wrap{min-height:80px}.sh .logo img{height:64px}.sh nav{top:80px}html{scroll-padding-top:96px}}
+
+.sh .lg{font-weight:600;min-width:64px}
+html.ko body{font-family:Inter,'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;word-break:keep-all}
+html.ko-wait body{opacity:0;animation:kofade 0s 1.5s forwards}@keyframes kofade{to{opacity:1}}

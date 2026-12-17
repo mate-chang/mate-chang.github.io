@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light";if(localStorage.getItem("lang")==="ko")document.documentElement.classList.add("ko-wait")}catch(e){document.documentElement.dataset.theme="light"}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>M.A.T.E. Lab | Materials Analysis using TEM at KIST</title>
 <meta name="description" content="M.A.T.E. Lab at KIST uses advanced and operando transmission electron microscopy to link the nanostructure of energy and electronic materials to their properties.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=8">
 <style>
 .hero{padding:clamp(56px,8vw,112px) max(4vw,16px) clamp(40px,5vw,72px);text-align:center}
 .hero .k{color:var(--mut);font-weight:600;font-size:17px;margin-bottom:10px}
@@ -84,7 +84,7 @@
 </div></section>
 
 <footer id="site-f"></footer>
-<script src="assets/site.js?v=6"></script>
+<script src="assets/site.js?v=8"></script>
 <script src="data/site-data.js?v=3"></script>
 <script>
 {

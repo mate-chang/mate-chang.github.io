@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light";if(localStorage.getItem("lang")==="ko")document.documentElement.classList.add("ko-wait")}catch(e){document.documentElement.dataset.theme="light"}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gallery | M.A.T.E. Lab</title>
 <meta name="description" content="Images and movies from M.A.T.E. Lab's transmission electron microscopes, and photos of lab life.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=8">
 <style>
 .gs{margin-bottom:clamp(40px,6vw,72px)}
 .gh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
@@ -43,7 +43,7 @@ dialog form button{width:44px;height:44px;border-radius:50%;border:0;background:
 </div></section>
 <dialog id="dl"><form method="dialog"><button aria-label="Close">✕</button></form><div id="dlm"></div><p id="dlc"></p></dialog>
 <footer id="site-f"></footer>
-<script src="assets/site.js?v=6"></script>
+<script src="assets/site.js?v=8"></script>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
