@@ -26,7 +26,7 @@ button{cursor:pointer}
 .paths a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--blue);color:var(--blue);font-size:15px}
 .paths a:hover{background:var(--blue);color:#fff;text-decoration:none}
 .cap{font-size:13px;color:var(--mut);margin-top:12px}
-.hl{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none}
+.hl{display:flex;gap:20px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
 .hl::-webkit-scrollbar{display:none}
 .hl article{flex:0 0 min(360px,84%);scroll-snap-align:start;background:var(--card);box-shadow:var(--shadow);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
 .hl .img{aspect-ratio:16/10;background:#0b1220;display:grid;place-items:center;color:#8fa3bd;font-size:13px;position:relative;overflow:hidden}
@@ -36,7 +36,7 @@ button{cursor:pointer}
 .hl .txt{padding:20px 22px 24px}
 .hl .j{font-size:13px;color:var(--mut);font-weight:600}
 .row{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:24px}
-.arrows button{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--shadow);color:var(--ink)}
+.arrows button{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--shadow);color:var(--ink);display:inline-grid;place-items:center;vertical-align:middle}
 .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:14px}
 .topics button{text-align:left;padding:20px;border:2px solid transparent;border-radius:var(--r);background:var(--card);min-height:112px;display:flex;flex-direction:column;justify-content:space-between;font-weight:500;transition:transform .2s}
 .topics button:hover{transform:translateY(-2px)}
@@ -118,8 +118,8 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 </div>
 </div></section>
 <section class="band" id="highlights"><div class="wrap">
-<div class="row"><div><h2>Research highlights</h2><div class="note">Original figures and movies from our papers.</div></div>
-<div class="arrows"><button id="hp" aria-label="Previous">&#8592;</button> <button id="hn" aria-label="Next">&#8594;</button></div></div>
+<div class="row"><div><h2>Research highlights</h2><div class="note">Original figures and movies from our papers. Hover to pause.</div></div>
+<div class="arrows"><button id="hp" aria-label="Previous">&#8592;</button> <button id="hpz" type="button"></button> <button id="hn" aria-label="Next">&#8594;</button></div></div>
 <div class="hl" id="hl"></div>
 </div></section>
 <section class="band soft" id="topics"><div class="wrap">
@@ -244,6 +244,16 @@ $('#ftc').innerHTML=tcs.map(t=>`<label><input type="checkbox" value="${esc(t)}">
 $('#frl').innerHTML=['Corresponding','First author','Co-author'].map(t=>`<label><input type="checkbox" value="${t}">${t}</label>`).join('');
 const byDoi=Object.fromEntries(P.map(p=>[p.doi,p]));
 $('#hl').innerHTML=HL.map(([d,h,s],k)=>{const p=byDoi[d];const m=HLM[d];return p?`<article>${m?`<div class="img${m[0]=='img'?' fig':''}">${m[0]=='img'?`<a href="${m[1]}" target="_blank" rel="noopener" title="Open full figure"><img src="${m[1]}" alt="${esc(m[2])}" loading="lazy"></a>`:`<video autoplay muted loop playsinline poster="${m[3]}" aria-label="${esc(m[2])}">${m[1].map(u=>`<source src="${u}" type="video/mp4">`).join('')}</video>`}</div>`:`<div class="img"><svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#0b1a2b"/>${Array.from({length:40},(_,i)=>`<circle cx="${10+(i%10)*16}" cy="${14+Math.floor(i/10)*24}" r="${4+(i+k)%3}" fill="${k%2?'#c1121f':'#cfd8e6'}" opacity=".7"/>`).join('')}<text x="80" y="96" fill="#8fa3bd" font-size="8" text-anchor="middle" font-family="Inter">Image pending: original lab data</text></svg></div>`}<div class="txt"><div class="j">${esc(p.j)} · ${p.y}</div><h3 style="margin:6px 0">${esc(h)}</h3><p style="margin:0;font-size:15px">${esc(s)}</p><button class="tag t" data-find="${esc(p.doi)}" style="margin-top:12px">Read the paper</button></div></article>`:''}).join('');
+{const h=$('#hl');h.insertAdjacentHTML('beforeend',h.innerHTML.replace(/<article>/g,'<article aria-hidden="true" inert>'));
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,hover=false,pos=1;const pb=$('#hpz');
+const PLAY='<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>',PAUSE='<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>';
+const paint=()=>{pb.innerHTML=paused?PLAY:PAUSE;pb.setAttribute('aria-label',paused?'Play highlights':'Pause highlights')};paint();
+pb.addEventListener('click',()=>{paused=!paused;paint()});
+h.addEventListener('mouseenter',()=>hover=true);h.addEventListener('mouseleave',()=>hover=false);h.addEventListener('focusin',()=>hover=true);h.addEventListener('focusout',()=>hover=false);
+const tick=()=>{const half=h.scrollWidth/2;if(Math.abs(h.scrollLeft-pos)>2)pos=h.scrollLeft;
+ if(!paused&&!hover&&!document.hidden){pos+=.5;h.scrollLeft=pos}
+ if(half&&pos>=half){pos-=half;h.scrollLeft=pos}if(half&&pos<=0){pos+=half;h.scrollLeft=pos}requestAnimationFrame(tick)};
+requestAnimationFrame(()=>{h.scrollLeft=pos;tick()})}
 $('#lp').innerHTML=LP.map(([n,ds])=>`<section><h3>${esc(n)}</h3><ol>${ds.map(d=>byDoi[d]).filter(Boolean).map(p=>`<li><a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.t)}</a><span>${esc(p.j)}, ${p.y}</span></li>`).join('')}</ol></section>`).join('');
 const qt=new URLSearchParams(location.search).get('topic');if(qt&&TOP.includes(qt))st.tp.add(qt);
 render()});
