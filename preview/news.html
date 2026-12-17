@@ -44,7 +44,7 @@
 </head>
 <body>
 <header id="site-h"></header>
-<section class="pt"><div class="wrap"><h1>News and notices</h1><p>Open positions, the lab in the media, and the latest results and awards.</p></div></section>
+<section class="pt"><div class="wrap"><h1>News and notices</h1><p>Open positions, the lab in the media, and the latest papers, covers, patents, awards and new members.</p></div></section>
 <section class="band" style="padding-top:24px"><div class="wrap">
 
 <div class="rec" id="join">
@@ -62,7 +62,7 @@
 <div class="sec"><h2>In the media</h2></div>
 <div class="press" id="press"></div>
 
-<div class="sec"><h2>Research and awards</h2><div class="f" id="f" role="group" aria-label="Filter news"></div></div>
+<div class="sec"><h2>Lab news</h2><div class="f" id="f" role="group" aria-label="Filter news"></div></div>
 <ul class="nl" id="nl"></ul>
 </div></section>
 <footer id="site-f"></footer>
@@ -74,7 +74,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const P=(window.PRESS||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
 document.getElementById('press').innerHTML=P.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="o">${esc(p.outlet)} · ${esc(p.date)}</span><h3>${esc(p.title)}</h3>${p.about?`<p>${esc(p.about)}</p>`:''}<span class="go">Read the article ↗</span></a>`).join('');
 const N=(window.NEWS||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
-const K=['All',...new Set(N.map(n=>n.kind))];let sel='All';
+const ORD=['Paper','Journal cover','Patent','Software','Award','New member','Conference'];
+const K=['All',...[...new Set(N.map(n=>n.kind))].sort((a,b)=>(ORD.indexOf(a)+99)%99-(ORD.indexOf(b)+99)%99)];let sel='All';
 const r=()=>{document.getElementById('f').innerHTML=K.map(k=>`<button class="${k==sel?'on':''}" data-k="${esc(k)}">${esc(k)}</button>`).join('');
 document.getElementById('nl').innerHTML=N.filter(n=>sel=='All'||n.kind==sel).map(n=>`<li><div class="d">${esc(n.date)}</div><div><span class="k">${esc(n.kind)}</span><h3>${n.link?`<a href="${esc(n.link)}">${esc(n.title)}</a>`:esc(n.title)}</h3>${n.body?`<p>${esc(n.body)}</p>`:''}</div></li>`).join('')};
 document.getElementById('f').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=b.dataset.k;r()}});r();

@@ -50,6 +50,13 @@
 .mc ul[hidden]{display:none}
 .empty{padding:28px;background:var(--soft);border-radius:var(--r);color:var(--mut);text-align:center}
 .sec{margin-bottom:28px}
+.at{background:var(--card);border:1px solid color-mix(in srgb,var(--line) 55%,transparent);border-radius:var(--r);overflow-x:auto}
+.at table{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+.at th{text-align:left;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);padding:18px 20px;border-bottom:1px solid var(--line)}
+.at td{padding:18px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+.at tr:last-child td{border-bottom:0}
+.at td:first-child{font-weight:600}
+.at td.e{color:var(--mut);text-align:center}
 </style>
 </head>
 <body>
@@ -87,7 +94,7 @@
 <h2 class="sec">Current members</h2>
 <div class="mem" id="cur"></div>
 <h2 class="sec" style="margin-top:64px" id="alumni">Alumni</h2>
-<div class="empty">Alumni list coming soon.</div>
+<div class="at"><table><thead><tr><th>Name</th><th>Degree</th><th>Year</th><th>Research topic</th><th>Current position</th></tr></thead><tbody id="alu"></tbody></table></div>
 </div></section>
 <footer id="site-f"></footer>
 <script src="assets/site.js?v=3"></script>
@@ -109,6 +116,9 @@ const MEM=[
 {n:'Dr. Haneul Choi',photo:'m_choi_haneul',role:'Postdoctoral Researcher',lines:['Center for Hydrogen Energy Materials, KIST','Ph.D., Materials Science and Engineering, Yonsei University'],mail:'chn@kist.re.kr',ri:['S/TEM','Operando TEM','Solid oxide cells','Thin films']},
 {n:'Jin Hyeong Choi',photo:'m_choi_jinhyeong',role:'Ph.D. Candidate',lines:['Center for Hydrogen Energy Materials, KIST','Co-advisor: Prof. WooChul Jung, Seoul National University','M.S., Materials Science and Engineering, Dongguk University'],mail:'choi17@kist.re.kr',ri:['S/TEM','Operando TEM','Solid oxide cells']},
 {n:'Khalil Mansha',photo:'m_mansha',role:'M.S. Candidate',lines:['Division of Nano Convergence, University of Science and Technology (UST)','B.S., Materials Science and Engineering, University of Engineering and Technology, Lahore, Pakistan'],mail:'kahlilmansha@kist.re.kr',ri:['S/TEM','High-entropy alloys']}];
+/* Alumni: {n:name, d:degree (M.S., Ph.D., Postdoc, Intern), y:year left, t:research topic, p:current position} */
+const ALUMNI=[];
+document.getElementById('alu').innerHTML=ALUMNI.length?ALUMNI.slice().sort((a,b)=>b.y-a.y).map(a=>`<tr><td>${esc(a.n)}</td><td>${esc(a.d)}</td><td>${esc(a.y)}</td><td>${esc(a.t)}</td><td>${esc(a.p||'-')}</td></tr>`).join(''):'<tr><td class="e" colspan="5">Alumni will be listed here.</td></tr>';
 const M=window.MEDIA;
 document.getElementById('cur').innerHTML=MEM.map((m,i)=>`<article class="mc"><img src="${esc(M[m.photo]||'')}" alt="${esc(m.n)}" loading="lazy"><h3>${esc(m.n)}</h3><div class="role">${esc(m.role)}</div><div class="ri">${m.ri.map(r=>`<span>${esc(r)}</span>`).join('')}</div><a class="ml" href="mailto:${esc(m.mail)}">${esc(m.mail)}</a><button type="button" aria-expanded="false" aria-controls="md${i}">Details</button><ul id="md${i}" hidden>${m.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></article>`).join('');
 document.getElementById('cur').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const u=document.getElementById(b.getAttribute('aria-controls'));u.hidden=!u.hidden;b.setAttribute('aria-expanded',!u.hidden);b.textContent=u.hidden?'Details':'Close'});
