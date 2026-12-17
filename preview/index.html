@@ -22,8 +22,8 @@
 .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(24px,6vw,80px);margin-top:clamp(32px,4vw,56px)}
 .facts div{font-size:15px;color:var(--mut)}.facts b{display:block;font-size:clamp(32px,4vw,44px);font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1.1}
 .areas .grid{grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))}
-.areas .card{--ba:#fbfbfd;--al:.32;--al2:.22;background:radial-gradient(120% 85% at 100% 0%,rgba(var(--ga),var(--al)) 0%,transparent 62%),radial-gradient(90% 70% at 0% 100%,rgba(var(--gb),var(--al2)) 0%,transparent 70%),var(--ba);border:1px solid light-dark(rgba(0,0,0,.05),rgba(255,255,255,.06));box-shadow:none;flex-direction:column-reverse;justify-content:flex-end}
-:root[data-theme=dark] .areas .card{--ba:#141c2e;--al:.30;--al2:.16}
+.areas .card{background:linear-gradient(180deg,var(--ga) 0%,var(--gb) 100%);border:1px solid rgba(0,0,0,.04);box-shadow:none;flex-direction:column-reverse;justify-content:flex-end}
+:root[data-theme=dark] .areas .card{background:linear-gradient(180deg,color-mix(in srgb,var(--gb) 7%,#1a2337) 0%,color-mix(in srgb,var(--gb) 4%,#111827) 100%);border-color:rgba(255,255,255,.06)}
 .areas .card .tx{padding:28px 28px 18px}
 .areas .card .ph{margin:0 22px 22px;border-radius:16px;aspect-ratio:16/11;box-shadow:0 1px 6px rgba(0,0,0,.08)}
 .areas .card .ph img{object-fit:contain}
@@ -99,7 +99,7 @@ const AREAS=[
 ['High-entropy alloys & metallic glasses','Precipitates, ordering and deformation in complex alloys at the atomic scale.',M.g_hea,'High-Entropy Alloys'],
 ['Graphene, 2D & thermoelectrics','Grain boundaries, defects and atomic structure of low-dimensional and energy materials.',M.g_bi2te3,'Graphene & 2D Nanomaterials'],
 ['Electron microscopy methods','New TEM, FIB and SEM techniques, electron-beam patterning and machine learning for image analysis.','assets/media/2025_npjComp_highlight.webp','EM Methods']];
-const GR=[["255,138,112", "255,196,150"], ["150,120,255", "214,170,255"], ["80,150,255", "120,210,255"], ["40,200,150", "150,230,200"], ["255,180,60", "255,220,140"], ["120,140,170", "190,200,220"]];
+const GR=[["#fbfbfc", "#efece8"], ["#fbfbfc", "#ecebf1"], ["#fbfbfc", "#e8edf2"], ["#fbfbfc", "#e9eeeb"], ["#fbfbfc", "#f0eee8"], ["#fbfbfc", "#eaecef"]];
 $('#areas').innerHTML=AREAS.map(([t,d,img,tp],k)=>`<div class="card" style="--ga:${GR[k%GR.length][0]};--gb:${GR[k%GR.length][1]}"><div class="ph"><img src="${esc(img)}" alt="" loading="lazy"></div><div class="tx"><h3>${esc(t)}</h3><p>${esc(d)}</p><a class="more" href="research.html?topic=${encodeURIComponent(tp)}#explore">Papers in this area →</a></div></div>`).join('');
 const G=[['g_lao_sto','LaAlO₃/SrTiO₃ heterostructure. Applied Microscopy 51, 1 (2021)'],['g_graphene','CVD graphene grain map by dark-field TEM. Applied Microscopy 45 (2015)'],['g_ndfeb','Magnetic defects in Nd₂Fe₁₄B. Materials Today Quantum 4, 100017 (2024)'],['g_hea','High-entropy alloy, high-resolution TEM'],['g_bi2te3','Bi₂Te₃ at atomic resolution'],['g_nano','“NANO” written with an electron beam. RSC Advances 7, 40279 (2017)']];
 $('#strip').innerHTML=G.map(([k,c])=>`<figure><a href="${esc(M[k])}" target="_blank" rel="noopener"><img src="${esc(M[k])}" alt="${esc(c)}" loading="lazy"></a><figcaption>${esc(c)}</figcaption></figure>`).join('');
