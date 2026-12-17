@@ -17,6 +17,7 @@ const MEDIA={
  g_nano:W+'4fbab6_db1e2eb72ec24a579ec1009b020eb52d~mv2.jpg'
 };
 window.MEDIA=MEDIA;
+const BUILD=6; // bump with every publish so menu links skip stale cached pages
 const NAV=[['index.html','Home'],['research.html','Research Library'],['people.html','People'],['gallery.html','Gallery'],['news.html','News']];
 const here=(location.pathname.split('/').pop()||'index.html');
 const h=document.getElementById('site-h');
@@ -25,7 +26,7 @@ const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const root=document.documentElement;
 const theme=()=>root.dataset.theme=='dark'?'dark':'light';
 if(h){h.className='sh';h.innerHTML=`<div class="wrap"><a class="logo" href="index.html" aria-label="M.A.T.E. Lab home"><img src="${MEDIA.logo}" alt="" width="108" height="50"><span><b>M.A.T.E. Lab</b><small>Materials Analysis using Transmission Electron-microscopy</small></span></a>
-<nav id="nav" aria-label="Main">${NAV.map(([u,t])=>`<a href="${u}"${u==here?' class="on" aria-current="page"':''}>${t}</a>`).join('')}</nav>
+<nav id="nav" aria-label="Main">${NAV.map(([u,t])=>`<a href="${u}?v=${BUILD}"${u==here?' class="on" aria-current="page"':''}>${t}</a>`).join('')}</nav>
 <button class="tg" id="tg" type="button"></button>
 <button class="mn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>`;
 const tg=h.querySelector('.tg');
