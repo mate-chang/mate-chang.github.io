@@ -24,7 +24,7 @@ const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
 const root=document.documentElement;
 const theme=()=>root.dataset.theme=='dark'?'dark':'light';
-if(h){h.className='sh';h.innerHTML=`<div class="wrap"><a class="logo" href="index.html"><img src="${MEDIA.logo}" alt="M.A.T.E. Lab home" width="69" height="32"></a>
+if(h){h.className='sh';h.innerHTML=`<div class="wrap"><a class="logo" href="index.html" aria-label="M.A.T.E. Lab home"><img src="${MEDIA.logo}" alt="" width="108" height="50"><span><b>M.A.T.E. Lab</b><small>Materials Analysis using Transmission Electron-microscopy</small></span></a>
 <nav id="nav" aria-label="Main">${NAV.map(([u,t])=>`<a href="${u}"${u==here?' class="on" aria-current="page"':''}>${t}</a>`).join('')}</nav>
 <button class="tg" id="tg" type="button"></button>
 <button class="mn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>`;
