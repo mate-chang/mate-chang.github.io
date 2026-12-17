@@ -11,29 +11,41 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=3">
 <style>
+.tabs{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;margin:0 auto 36px}
+.tabw{text-align:center}
+.tabs button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;min-height:40px;padding:0 20px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--card);box-shadow:var(--shadow);font-weight:600}
 .gal{columns:3 280px;column-gap:20px}
-.gal figure{break-inside:avoid;margin:0 0 20px;background:var(--card);box-shadow:var(--shadow);border-radius:var(--r);overflow:hidden}
-.gal button{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
-.gal img,.gal video{width:100%;display:block}
-.gal figcaption{padding:12px 14px;font-size:14px;color:var(--mut)}
+.gal figure{break-inside:avoid;margin:0 0 20px;padding:12px 12px 4px;border-radius:var(--r);background:linear-gradient(180deg,var(--ga),var(--gb));border:1px solid rgba(0,0,0,.05);transition:transform .25s}
+.gal figure:hover{transform:translateY(-3px)}
+:root[data-theme=dark] .gal figure{background:linear-gradient(180deg,color-mix(in srgb,var(--gb) 7%,#1a2337),color-mix(in srgb,var(--gb) 4%,#111827));border-color:rgba(255,255,255,.06)}
+.gal button{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in;border-radius:14px;overflow:hidden}
+.gal img,.gal video{width:100%;display:block;border-radius:14px}
+.gal figcaption{padding:12px 6px 10px;font-size:14px;color:var(--mut)}
 .gal figcaption a{font-weight:600}
+.life{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:20px}
+.life figure{margin:0}
+.life img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r);display:block}
+.life figcaption{font-size:14px;color:var(--mut);margin-top:8px}
 dialog{border:0;padding:0;background:#000;max-width:min(1200px,96vw);max-height:92vh;border-radius:22px}
 dialog::backdrop{background:#000d}
 dialog img{display:block;max-width:100%;max-height:84vh;margin:auto}
 dialog p{color:#dfe6f0;font-size:14px;margin:0;padding:10px 14px}
 dialog form{position:absolute;top:8px;right:8px}
 dialog form button{width:44px;height:44px;border-radius:50%;border:0;background:#fffc;font-size:20px;cursor:pointer}
-.empty{padding:28px;background:var(--soft);border-radius:var(--r);color:var(--mut)}
+.empty{padding:48px 28px;background:var(--soft);border-radius:var(--r);color:var(--mut);text-align:center}
 </style>
 </head>
 <body>
 <header id="site-h"></header>
 <section class="pt"><div class="wrap"><h1>Gallery</h1><p>Images and movies from our microscopes, and moments from lab life.</p></div></section>
-<section class="band"><div class="wrap">
-<h2>From the microscope</h2>
-<div class="gal" id="gal"></div>
-<h2 style="margin-top:40px">Lab life</h2>
-<div class="empty">Photos from conferences, workshops and lab events will appear here.</div>
+<section class="band" style="padding-top:8px"><div class="wrap">
+<div class="tabw"><div class="tabs" role="tablist" aria-label="Gallery sections">
+<button role="tab" id="t-mic" aria-controls="microscope" aria-selected="true">From the microscope</button>
+<button role="tab" id="t-life" aria-controls="lab-life" aria-selected="false">Lab life</button>
+</div></div>
+<div id="microscope" role="tabpanel" aria-labelledby="t-mic"><div class="gal" id="gal"></div></div>
+<div id="lab-life" role="tabpanel" aria-labelledby="t-life" hidden><div class="life" id="life"></div></div>
 </div></section>
 <dialog id="dl"><form method="dialog"><button aria-label="Close">✕</button></form><img id="dli" alt=""><p id="dlc"></p></dialog>
 <footer id="site-f"></footer>
@@ -56,7 +68,15 @@ const G=[
 ['assets/media/2025_npjComp_highlight.webp','Machine-learning phase and orientation maps of Y:HfO₂. npj Computational Materials (2025)','10.1038/s41524-025-01865-2'],
 [M.g_bi2te3,'Bi₂Te₃ at atomic resolution',''],
 [M.g_nano,'“NANO” written with an electron beam. RSC Advances 7, 40279 (2017)','']];
-document.getElementById('gal').innerHTML=G.map(([u,c,d,t],i)=>`<figure>${t=='vid'?`<video autoplay muted loop playsinline aria-label="${esc(c)}"><source src="${esc(u)}" type="video/mp4"></video>`:`<button data-i="${i}" aria-label="Enlarge: ${esc(c)}"><img src="${esc(u)}" alt="${esc(c)}" loading="lazy"></button>`}<figcaption>${esc(c)}${d?` <a href="https://doi.org/${esc(d)}" target="_blank" rel="noopener">Paper</a>`:''}</figcaption></figure>`).join('');
+const GR=[['#fbfbfc','#efece8'],['#fbfbfc','#ecebf1'],['#fbfbfc','#e8edf2'],['#fbfbfc','#e9eeeb'],['#fbfbfc','#f0eee8'],['#fbfbfc','#eaecef']];
+document.getElementById('gal').innerHTML=G.map(([u,c,d,t],i)=>`<figure style="--ga:${GR[i%6][0]};--gb:${GR[i%6][1]}">${t=='vid'?`<video autoplay muted loop playsinline aria-label="${esc(c)}"><source src="${esc(u)}" type="video/mp4"></video>`:`<button data-i="${i}" aria-label="Enlarge: ${esc(c)}"><img src="${esc(u)}" alt="${esc(c)}" loading="lazy"></button>`}<figcaption>${esc(c)}${d?` <a href="https://doi.org/${esc(d)}" target="_blank" rel="noopener">Paper</a>`:''}</figcaption></figure>`).join('');
+/* Lab life photos: [image, caption]. Square grid. */
+const LIFE=[];
+document.getElementById('life').outerHTML=LIFE.length?`<div class="life" id="life">${LIFE.map(([u,c])=>`<figure><img src="${esc(u)}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>`:'<div class="empty">Photos from conferences, workshops and lab events will appear here.</div>';
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const show=id=>{tabs.forEach(t=>{const on=t.getAttribute('aria-controls')==id;t.setAttribute('aria-selected',on);document.getElementById(t.getAttribute('aria-controls')).hidden=!on})};
+tabs.forEach(t=>t.addEventListener('click',()=>{const id=t.getAttribute('aria-controls');show(id);history.replaceState(null,'','#'+id)}));
+if(location.hash=='#lab-life')show('lab-life');
 const dl=document.getElementById('dl');
 document.getElementById('gal').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const g=G[b.dataset.i];document.getElementById('dli').src=g[0];document.getElementById('dli').alt=g[1];document.getElementById('dlc').textContent=g[1];dl.showModal()});
 dl.addEventListener('click',e=>{if(e.target==dl)dl.close()});
