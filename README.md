@@ -6,10 +6,9 @@ Plain HTML/CSS/JS. No build tools needed to view: open `index.html`, or host the
 |---|---|---|
 | Home | index.html | research areas & image strip in its script |
 | Research Library | research.html | data from `data/site-data.js` |
-| About P.I. | pi.html | EXP / EDU / AW arrays |
-| Members | members.html | MEM array |
-| Gallery | gallery.html | G array |
-| News | news.html | `data/news.json` |
+| People | people.html | P.I. EXP / EDU arrays, MEM (current members), ALUMNI table |
+| Gallery | gallery.html | G (microscope carousel), LIFE (lab life carousel) |
+| News | news.html | recruiting box in HTML, `data/media.json` (press), `data/news.json` (lab news) |
 | Header, footer, image table | assets/site.js | NAV, MEDIA, footer text |
 
 ## Updating papers, patents, news

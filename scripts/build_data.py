@@ -7,6 +7,7 @@ Reads   data/curation.json  (inc: shown OpenAlex IDs, new: "New" badges,
                              extra: papers not in OpenAlex, year_override: DOI->year)
         data/patents.json   (published patents, edited by hand)
         data/news.json      (news items, edited by hand)
+        data/media.json     (press / media articles about the lab, edited by hand)
 Writes  data/site-data.js   (window.OA / INL / PAT / NEWS, loaded with a <script> tag
                              so pages work from GitHub Pages *and* from a local file)
 Prints  OpenAlex works by the P.I. that are neither shown nor excluded -> review them
@@ -50,6 +51,7 @@ def main():
     cur = json.load(open(p("data", "curation.json"), encoding="utf-8"))
     pat = json.load(open(p("data", "patents.json"), encoding="utf-8"))
     news = json.load(open(p("data", "news.json"), encoding="utf-8"))
+    media = json.load(open(p("data", "media.json"), encoding="utf-8"))
     works = fetch_all()
     inc, exc = set(cur["inc"]), set(cur.get("exclude", []))
     shown = [slim(w) for w in works if w["id"].split("/")[-1] in inc]
@@ -61,7 +63,8 @@ def main():
           f"window.INL={json.dumps(inl, ensure_ascii=False, separators=(',', ':'))};\n"
           f"window.YR={json.dumps(cur.get('year_override', {}), separators=(',', ':'))};\n"
           f"window.PAT={json.dumps(pat, ensure_ascii=False, separators=(',', ':'))};\n"
-          f"window.NEWS={json.dumps(news, ensure_ascii=False, separators=(',', ':'))};\n")
+          f"window.NEWS={json.dumps(news, ensure_ascii=False, separators=(',', ':'))};\n"
+          f"window.PRESS={json.dumps(media, ensure_ascii=False, separators=(',', ':'))};\n")
     open(p("data", "site-data.js"), "w", encoding="utf-8").write(js)
     print(f"OpenAlex works: {len(works)}  shown: {len(shown)}  extra: {len(cur['extra'])}  "
           f"missing from OpenAlex: {len(missing)}  to review: {len(review)}")

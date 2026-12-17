@@ -2,65 +2,73 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>M.A.T.E. Lab | Materials Analysis using TEM at KIST</title>
 <meta name="description" content="M.A.T.E. Lab at KIST uses advanced and operando transmission electron microscopy to link the nanostructure of energy and electronic materials to their properties.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=3">
 <style>
-.hero{position:relative;background:var(--plate);color:#fff;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(40px,6vw,88px) 0}
-.hero .k{color:#ff8a93;font-weight:600;font-size:15px;margin-bottom:12px}
-.hero p{color:#c7d1df;font-size:18px;max-width:58ch}
-.hero figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:4/3}
+.hero{padding:clamp(56px,8vw,112px) max(4vw,16px) clamp(40px,5vw,72px);text-align:center}
+.hero .k{color:var(--mut);font-weight:600;font-size:17px;margin-bottom:10px}
+.hero h1{font-size:clamp(42px,7vw,80px);max-width:16ch;margin:0 auto}
+.hero .lead{margin:20px auto 0}
+.hero .btns{justify-content:center}
+.hero figure{margin:clamp(36px,5vw,64px) auto 0;max-width:1180px;position:relative;border-radius:28px;overflow:hidden;background:#000;aspect-ratio:16/8}
 .hero video{width:100%;height:100%;object-fit:cover;display:block}
-.hero figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;font-size:13px;color:#dfe6f0;background:linear-gradient(transparent,#000c)}
-.facts{display:flex;flex-wrap:wrap;gap:32px;margin-top:28px}
-.facts div{font-size:14px;color:#aebbd0}.facts b{display:block;font:600 30px/1.1 Literata,serif;color:#fff}
+.hero figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 20px;font-size:13px;color:#e8ebf0;text-align:left;background:linear-gradient(transparent,#0009)}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(24px,6vw,80px);margin-top:clamp(32px,4vw,56px)}
+.facts div{font-size:15px;color:var(--mut)}.facts b{display:block;font-size:clamp(32px,4vw,44px);font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1.1}
 .areas .grid{grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))}
-.areas .card .ph{background:#fff}
+.areas .card{background:linear-gradient(180deg,var(--ga) 0%,var(--gb) 100%);border:1px solid rgba(0,0,0,.04);box-shadow:none;flex-direction:column-reverse;justify-content:flex-end}
+:root[data-theme=dark] .areas .card{background:linear-gradient(180deg,color-mix(in srgb,var(--gb) 7%,#1a2337) 0%,color-mix(in srgb,var(--gb) 4%,#111827) 100%);border-color:rgba(255,255,255,.06)}
+.areas .card .tx{padding:28px 28px 18px}
+.areas .card .ph{margin:0 22px 22px;border-radius:16px;aspect-ratio:16/11;box-shadow:0 1px 6px rgba(0,0,0,.08)}
 .areas .card .ph img{object-fit:contain}
-.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-.strip figure{flex:0 0 min(300px,78%);margin:0;scroll-snap-align:start}
-.strip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;background:#000}
-.strip figcaption{font-size:13px;color:#c7d1df;margin-top:8px}
-.row{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid #3a516d;background:transparent;color:#fff;font-size:18px;cursor:pointer}
-.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.news a{display:block;padding:18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg)}
-.news a:hover{border-color:var(--blue)}
-.news .d{font-size:13px;color:var(--red);font-weight:600}
-.news h3{font-size:18px;margin-top:6px;line-height:1.3}
-.join .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
-@media(max-width:860px){.hero .wrap,.join .wrap{grid-template-columns:minmax(0,1fr)}}
+.areas .card h3{font-size:22px}
+.strip{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 min(320px,80%);margin:0;scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r);display:block;background:#000}
+.strip figcaption{font-size:14px;color:var(--mut);margin-top:10px}
+.row{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:18px;cursor:pointer;box-shadow:var(--shadow)}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
+.news a{display:block;padding:26px;border-radius:var(--r);color:var(--ink);background:var(--card);box-shadow:var(--shadow);transition:transform .25s}
+.news a:hover{text-decoration:none;transform:translateY(-3px)}
+.news .d{font-size:13px;color:var(--mut);font-weight:600}
+.news h3{font-size:19px;margin-top:8px;line-height:1.3}
+.join{border-radius:28px;background:var(--blue);color:#fff;padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.join p{color:#ffffffd9;font-size:18px;max-width:56ch}
+.join a{color:#fff;text-decoration:underline}
+@media(max-width:860px){.join{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <header id="site-h"></header>
 
-<section class="hero" style="padding:0 max(5vw,16px)"><div class="wrap">
-<div>
-<div class="k">Korea Institute of Science and Technology · UST</div>
-<h1>Seeing materials at work, atom by atom</h1>
-<p>M.A.T.E. Lab (Materials Analysis using Transmission Electron-microscopy) uses advanced transmission electron microscopy to uncover how the nanostructure of energy and electronic materials governs their properties. Our focus is operando TEM: watching materials change in real time under high-temperature electrochemical reactions.</p>
+<section class="hero">
+<div class="k">M.A.T.E. Lab · KIST</div>
+<h1>Seeing materials at work, atom by atom.</h1>
+<p class="lead">We use advanced transmission electron microscopy to uncover how the nanostructure of energy and electronic materials governs their properties. Our focus is operando TEM: watching materials change in real time under high-temperature electrochemical reactions.</p>
 <div class="btns"><a class="btn" href="research.html">Explore our research</a><a class="btn ghost" href="#join">Join the lab</a></div>
-<div class="facts" id="facts"></div>
-</div>
 <figure>
 <video autoplay muted loop playsinline preload="metadata" aria-label="In-situ TEM movie recorded in our lab"><source src="assets/media/hero.mp4" type="video/mp4"></video>
 <figcaption>In-situ TEM movie recorded in our lab (3× speed)</figcaption>
 </figure>
-</div></section>
+<div class="facts" id="facts"></div>
+</section>
 
 <section class="band"><div class="wrap areas">
-<h2>What we study</h2>
-<p class="lead" style="margin-top:0;color:var(--mut)">One microscope, many materials. Each area links to the papers in our Research Library.</p>
+<div class="center" style="margin-bottom:40px"><h2>What we study</h2>
+<p class="lead" style="margin-top:0">One microscope, many materials. Each area links to the papers in our Research Library.</p></div>
 <div class="grid" id="areas"></div>
 </div></section>
 
-<section class="band dark"><div class="wrap">
-<div class="row"><div><h2>From our microscopes</h2><p style="margin:0">Images recorded by lab members and published in our papers.</p></div>
+<section class="band"><div class="wrap">
+<div class="row"><div><h2>From our microscopes</h2><p class="lead" style="margin:0">Images recorded by lab members and published in our papers.</p></div>
 <div class="arrows"><button id="sp" aria-label="Previous image">&#8592;</button> <button id="sn" aria-label="Next image">&#8594;</button></div></div>
 <div class="strip" id="strip" tabindex="0" aria-label="TEM image gallery"></div>
 </div></section>
@@ -70,14 +78,14 @@
 <div class="news" id="news"></div>
 </div></section>
 
-<section class="band join" id="join" style="background:var(--blue);color:#fff"><div class="wrap">
-<div><h2>Join the lab</h2><p style="color:#dbe7f5;max-width:60ch">We welcome graduate students and postdocs who want to see materials at work, atom by atom, with in-situ and operando TEM. Positions are available through KIST and the University of Science and Technology (UST).</p></div>
-<div style="color:#dbe7f5">Write to Dr. Hye Jung Chang<br><a style="color:#fff;font-weight:600" href="mailto:almacore@kist.re.kr">almacore@kist.re.kr</a><br><br>Current students: start with the <a style="color:#fff" href="research.html#learn">reading paths</a>.</div>
+<section class="band" id="join"><div class="wrap join">
+<div><h2>Join the lab</h2><p>We welcome graduate students and postdocs who want to see materials at work, atom by atom, with in-situ and operando TEM. Positions are available through KIST and the University of Science and Technology (UST).</p></div>
+<div style="font-size:18px">Write to Dr. Hye Jung Chang<br><a style="font-weight:600" href="mailto:almacore@kist.re.kr">almacore@kist.re.kr</a><br><br>Current students: start with the <a href="research.html#learn">reading paths</a>.</div>
 </div></section>
 
 <footer id="site-f"></footer>
-<script src="assets/site.js"></script>
-<script src="data/site-data.js"></script>
+<script src="assets/site.js?v=3"></script>
+<script src="data/site-data.js?v=3"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -90,7 +98,8 @@ const AREAS=[
 ['High-entropy alloys & metallic glasses','Precipitates, ordering and deformation in complex alloys at the atomic scale.',M.g_hea,'High-Entropy Alloys'],
 ['Graphene, 2D & thermoelectrics','Grain boundaries, defects and atomic structure of low-dimensional and energy materials.',M.g_bi2te3,'Graphene & 2D Nanomaterials'],
 ['Electron microscopy methods','New TEM, FIB and SEM techniques, electron-beam patterning and machine learning for image analysis.','assets/media/2025_npjComp_highlight.webp','EM Methods']];
-$('#areas').innerHTML=AREAS.map(([t,d,img,tp])=>`<div class="card"><div class="ph"><img src="${esc(img)}" alt="" loading="lazy"></div><div class="tx"><h3>${esc(t)}</h3><p>${esc(d)}</p><a class="more" href="research.html?topic=${encodeURIComponent(tp)}#explore">Papers in this area →</a></div></div>`).join('');
+const GR=[["#fbfbfc", "#efece8"], ["#fbfbfc", "#ecebf1"], ["#fbfbfc", "#e8edf2"], ["#fbfbfc", "#e9eeeb"], ["#fbfbfc", "#f0eee8"], ["#fbfbfc", "#eaecef"]];
+$('#areas').innerHTML=AREAS.map(([t,d,img,tp],k)=>`<div class="card" style="--ga:${GR[k%GR.length][0]};--gb:${GR[k%GR.length][1]}"><div class="ph"><img src="${esc(img)}" alt="" loading="lazy"></div><div class="tx"><h3>${esc(t)}</h3><p>${esc(d)}</p><a class="more" href="research.html?topic=${encodeURIComponent(tp)}#explore">Papers in this area →</a></div></div>`).join('');
 const G=[['g_lao_sto','LaAlO₃/SrTiO₃ heterostructure. Applied Microscopy 51, 1 (2021)'],['g_graphene','CVD graphene grain map by dark-field TEM. Applied Microscopy 45 (2015)'],['g_ndfeb','Magnetic defects in Nd₂Fe₁₄B. Materials Today Quantum 4, 100017 (2024)'],['g_hea','High-entropy alloy, high-resolution TEM'],['g_bi2te3','Bi₂Te₃ at atomic resolution'],['g_nano','“NANO” written with an electron beam. RSC Advances 7, 40279 (2017)']];
 $('#strip').innerHTML=G.map(([k,c])=>`<figure><a href="${esc(M[k])}" target="_blank" rel="noopener"><img src="${esc(M[k])}" alt="${esc(c)}" loading="lazy"></a><figcaption>${esc(c)}</figcaption></figure>`).join('');
 const st=$('#strip');$('#sn').onclick=()=>st.scrollBy({left:st.clientWidth*.8,behavior:'smooth'});$('#sp').onclick=()=>st.scrollBy({left:-st.clientWidth*.8,behavior:'smooth'});

@@ -17,13 +17,22 @@ const MEDIA={
  g_nano:W+'4fbab6_db1e2eb72ec24a579ec1009b020eb52d~mv2.jpg'
 };
 window.MEDIA=MEDIA;
-const NAV=[['index.html','Home'],['research.html','Research Library'],['pi.html','About P.I.'],['members.html','Members'],['gallery.html','Gallery'],['news.html','News']];
+const NAV=[['index.html','Home'],['research.html','Research Library'],['people.html','People'],['gallery.html','Gallery'],['news.html','News']];
 const here=(location.pathname.split('/').pop()||'index.html');
 const h=document.getElementById('site-h');
-if(h){h.className='sh';h.innerHTML=`<div class="wrap"><a class="logo" href="index.html"><img src="${MEDIA.logo}" alt="M.A.T.E. Lab" width="86" height="40"></a>
-<button aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="Main">${NAV.map(([u,t])=>`<a href="${u}"${u==here?' class="on" aria-current="page"':''}>${t}</a>`).join('')}</nav></div>`;
-const b=h.querySelector('button'),n=h.querySelector('nav');b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})}
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const root=document.documentElement;
+const theme=()=>root.dataset.theme=='dark'?'dark':'light';
+if(h){h.className='sh';h.innerHTML=`<div class="wrap"><a class="logo" href="index.html"><img src="${MEDIA.logo}" alt="M.A.T.E. Lab home" width="69" height="32"></a>
+<nav id="nav" aria-label="Main">${NAV.map(([u,t])=>`<a href="${u}"${u==here?' class="on" aria-current="page"':''}>${t}</a>`).join('')}</nav>
+<button class="tg" id="tg" type="button"></button>
+<button class="mn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>`;
+const tg=h.querySelector('.tg');
+const paint=()=>{const d=theme()=='dark';tg.innerHTML=d?SUN:MOON;tg.setAttribute('aria-label',d?'Switch to light background':'Switch to dark background');tg.title=tg.getAttribute('aria-label')};
+paint();
+tg.addEventListener('click',()=>{root.dataset.theme=theme()=='dark'?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}paint()});
+const b=h.querySelector('.mn'),n=h.querySelector('nav');b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})}
 const f=document.getElementById('site-f');
 if(f){f.className='sf';f.innerHTML=`<div class="wrap">
 <div><b>M.A.T.E. Lab</b>Materials Analysis using Transmission Electron-microscopy<br>Korea Institute of Science and Technology (KIST)</div>
