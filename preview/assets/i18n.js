@@ -12,7 +12,7 @@ const KO={
 'Switch to dark background':'어두운 배경으로 보기','Switch to light background':'밝은 배경으로 보기',
 'Korea Institute of Science and Technology (KIST)':'한국과학기술연구원 (KIST)',
 'Visit':'찾아오시는 길','L3424, 5 Hwarang-ro 14-gil, Seongbuk-gu,':'서울특별시 성북구 화랑로14길 5,','Seoul 02792, Republic of Korea':'KIST L3424 (우편번호 02792)',
-'Contact':'연락처','P.I. Dr. Hye Jung Chang:':'책임연구원 장혜정 박사:','Student representative:':'학생 대표:',
+'Contact':'연락처','P.I. Dr. Hye Jung Chang:':'책임연구원 장혜정:','Student representative:':'학생 대표:',
 '© 2026 M.A.T.E. Lab, KIST. Images are the lab’s own TEM data unless noted.':'© 2026 M.A.T.E. Lab, KIST. 별도 표기가 없는 이미지는 모두 연구실이 직접 얻은 TEM 데이터입니다.',
 'Close':'닫기','Previous':'이전','Next':'다음',
 
@@ -51,7 +51,7 @@ const KO={
 'All news':'전체 소식',
 'We welcome graduate students and postdocs who want to see materials at work, atom by atom, with in-situ and operando TEM. Positions are available through KIST and the University of Science and Technology (UST).':'in-situ·오페란도 TEM으로 작동하는 소재를 원자 단위로 들여다보고 싶은 대학원생과 박사후연구원을 환영합니다. KIST와 과학기술연합대학원대학교(UST)를 통해 지원할 수 있습니다.',
 'We welcome graduate students and postdocs who want to see materials at work, atom by atom, with in-situ and operando TEM. Positions through KIST and the University of Science and Technology (UST).':'in-situ·오페란도 TEM으로 작동하는 소재를 원자 단위로 들여다보고 싶은 대학원생과 박사후연구원을 환영합니다. KIST와 과학기술연합대학원대학교(UST)를 통해 지원할 수 있습니다.',
-'Write to Dr. Hye Jung Chang':'장혜정 박사에게 문의하기','Contact Dr. Hye Jung Chang':'장혜정 박사에게 문의하기',
+'Write to Dr. Hye Jung Chang':'장혜정에게 문의하기','Contact Dr. Hye Jung Chang':'장혜정에게 문의하기',
 'Current students: start with the':'재학생은 먼저','reading paths':'추천 읽기 순서부터 보세요',
 
 // news items (shared by home and news)
@@ -70,9 +70,9 @@ const KO={
 'Entropy-engineered nanocatalysts: a medium-entropy alloy and oxide nanocomposite for high-temperature CO₂ electrolysis.':'엔트로피 설계 나노촉매: 고온 CO₂ 전기분해를 위한 중엔트로피 합금·산화물 나노복합체.',
 'Korean Society of Microscopy spring meeting 2025':'2025 한국현미경학회 춘계학술대회',
 'Lab members presented at the 2025 KSM spring conference in Seoul.':'연구실 구성원들이 서울에서 열린 2025 한국현미경학회 춘계학술대회에서 발표했습니다.',
-"Dr. Hye Jung Chang receives the Minister's Award":'장혜정 박사, 장관 표창 수상',
+"Dr. Hye Jung Chang receives the Minister's Award":'장혜정, 장관 표창 수상',
 'Awarded by the Ministry of Science and ICT, Korea.':'과학기술정보통신부 장관 표창.',
-'KIST Person of the Month':'KIST 이달의 인물 선정',
+'KIST Person of the Month':'이달의 KIST인상',
 'Korea Institute of Science and Technology.':'한국과학기술연구원.',
 'Award of Excellence, International Federation of Societies for Microscopy':'국제현미경학회연합(IFSM) 우수상',
 'Kim Yong Jin Award, Korean Institute of Metals and Materials':'대한금속·재료학회 김용진상',
@@ -130,10 +130,10 @@ const KO={
 
 // people
 'The principal investigator, current members and alumni of M.A.T.E. Lab.':'M.A.T.E. Lab의 책임연구원, 현재 구성원, 졸업생을 소개합니다.',
-'Principal Investigator':'책임연구원','Dr. Hye Jung Chang':'장혜정 박사',
+'Principal Investigator':'책임연구원','Dr. Hye Jung Chang':'장혜정','Dr. Haneul Choi':'최하늘','Jin Hyeong Choi':'최진형',
 'Principal Researcher, Center for Hydrogen Energy Materials, KIST':'KIST 수소에너지소재연구센터 책임연구원',
 'Associate Professor, Division of Nano Convergence, University of Science and Technology (UST)':'과학기술연합대학원대학교(UST) 나노융합 전공 부교수',
-'Dr. Hye Jung Chang is a materials scientist whose research centers on advanced electron microscopy to understand the structure–property relationships of complex materials. She uses operando TEM to investigate electrochemical degradation mechanisms in solid oxide cells under realistic operating conditions. Her broader work includes high-resolution analysis of magnetic skyrmions, ferroelectrics and high-entropy alloys to explore their magnetic, electric and mechanical properties at the nanoscale.':'장혜정 박사는 첨단 전자현미경으로 복잡한 소재의 구조–물성 관계를 밝히는 재료과학자입니다. 오페란도 TEM으로 실제 작동 조건에서 고체산화물 셀의 전기화학적 열화 메커니즘을 연구하고 있습니다. 또한 자기 스커미온, 강유전체, 고엔트로피 합금을 고분해능으로 분석해 나노 스케일에서의 자기적·전기적·기계적 특성을 탐구합니다.',
+'Dr. Hye Jung Chang is a materials scientist whose research centers on advanced electron microscopy to understand the structure–property relationships of complex materials. She uses operando TEM to investigate electrochemical degradation mechanisms in solid oxide cells under realistic operating conditions. Her broader work includes high-resolution analysis of magnetic skyrmions, ferroelectrics and high-entropy alloys to explore their magnetic, electric and mechanical properties at the nanoscale.':'장혜정은 첨단 전자현미경으로 복잡한 소재의 구조–물성 관계를 밝히는 재료과학자입니다. 오페란도 TEM으로 실제 작동 조건에서 고체산화물 셀의 전기화학적 열화 메커니즘을 연구하고 있습니다. 또한 자기 스커미온, 강유전체, 고엔트로피 합금을 고분해능으로 분석해 나노 스케일에서의 자기적·전기적·기계적 특성을 탐구합니다.',
 'Email':'이메일','Phone':'전화','Office':'연구실',
 'L3424, KIST, 5 Hwarang-ro 14-gil, Seongbuk-gu, Seoul':'서울특별시 성북구 화랑로14길 5, KIST L3424',
 'Experience':'경력','Education':'학력',
@@ -182,13 +182,13 @@ const KO={
 'Graduate students':'대학원생','M.S. and Ph.D. programs through the University of Science and Technology (UST) at KIST.':'과학기술연합대학원대학교(UST) KIST 스쿨의 석사·박사 과정.',
 'Postdoctoral researchers':'박사후연구원','Ph.D. in materials science, physics or chemistry; TEM experience is a plus.':'재료공학·물리학·화학 박사. TEM 경험이 있으면 우대합니다.',
 'Research interns':'연구 인턴','Undergraduate and graduate students who want hands-on experience with electron microscopy.':'전자현미경을 직접 다뤄 보고 싶은 학부생과 대학원생.',
-'Email Dr. Hye Jung Chang':'장혜정 박사에게 이메일 보내기',
+'Email Dr. Hye Jung Chang':'장혜정에게 이메일 보내기',
 'Send your CV and a short note on your research interests to almacore@kist.re.kr':'이력서와 관심 연구 분야를 짧게 적어 almacore@kist.re.kr로 보내 주세요.',
 'In the media':'언론 보도',
 'Cracking the code of performance degradation in solid oxide cells at the atomic level':'고체산화물 셀 성능 저하의 원인을 원자 수준에서 밝히다',
 'Energy & Environmental Science (2024): degradation of solid oxide electrolysis cells seen with advanced TEM.':'Energy & Environmental Science (2024): 첨단 TEM으로 본 고체산화물 수전해 셀의 열화.',
 'Read the article ↗':'기사 보기 ↗',
-'Interview with Dr. Hye Jung Chang on finding early-stage degradation in high-temperature electrolysis cells by TEM.':'TEM으로 고온 수전해 전지의 초기 열화를 찾아낸 연구에 대한 장혜정 박사 인터뷰.',
+'Interview with Dr. Hye Jung Chang on finding early-stage degradation in high-temperature electrolysis cells by TEM.':'TEM으로 고온 수전해 전지의 초기 열화를 찾아낸 연구에 대한 장혜정 인터뷰.',
 'Lab news':'연구실 소식','All':'전체','Journal cover':'저널 표지','Patent':'특허','Software':'소프트웨어','Award':'수상','New member':'새 구성원','Conference':'학회',
 'Filter news':'소식 종류 고르기'
 };

@@ -45,4 +45,4 @@ if(f){f.className='sf';f.innerHTML=`<div class="wrap">
 document.querySelectorAll('img[data-m]').forEach(i=>{i.src=MEDIA[i.dataset.m]||''});
 }
 /* Korean translation layer (assets/i18n.js) */
-(function(){const s=document.createElement('script');s.src='assets/i18n.js?v=7';document.head.appendChild(s)})();
+(function(){const s=document.createElement('script');s.src='assets/i18n.js?v=8';document.head.appendChild(s)})();
