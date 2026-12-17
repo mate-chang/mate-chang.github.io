@@ -96,7 +96,7 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 @media(max-width:860px){.hero .wrap,.explore,.join>.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static}}
 @media(max-width:560px){.topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 </head>
 <body>
 <header id="site-h"></header>
@@ -158,7 +158,7 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 </div></section>
 <footer id="site-f"></footer>
 <div class="toast" id="toast" role="status"></div>
-<script src="assets/site.js?v=8"></script>
+<script src="assets/site.js?v=9"></script>
 <script src="data/site-data.js?v=3"></script>
 <script>
 {
@@ -255,7 +255,7 @@ let last=performance.now();const SPEED=32; /* px per second */
  if(!paused&&!hover&&!document.hidden){pos+=Math.min(dt,.1)*SPEED;h.scrollLeft=pos}
  if(half&&pos>=half){pos-=half;h.scrollLeft=pos}if(half&&pos<=0){pos+=half;h.scrollLeft=pos}requestAnimationFrame(tick)};
 requestAnimationFrame(()=>{h.scrollLeft=pos;tick()})}
-$('#lp').innerHTML=LP.map(([n,ds])=>`<section><h3>${esc(n)}</h3><ol>${ds.map(d=>byDoi[d]).filter(Boolean).map(p=>`<li><a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.t)}</a><span>${esc(p.j)}, ${p.y}</span></li>`).join('')}</ol></section>`).join('');
+$('#lp').innerHTML=LP.map(([n,ds])=>`<section><h3>${esc(n)}</h3><ol>${ds.map(d=>byDoi[d]).filter(Boolean).map((p,i)=>[p,i]).sort((a,b)=>((a[0].role=='Co-author')-(b[0].role=='Co-author'))||a[1]-b[1]).map(x=>x[0]).map(p=>`<li><a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.t)}</a><span>${esc(p.j)}, ${p.y}</span></li>`).join('')}</ol></section>`).join('');
 const qt=new URLSearchParams(location.search).get('topic');if(qt&&TOP.includes(qt))st.tp.add(qt);
 render()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
