@@ -242,6 +242,7 @@ const KO={
 };
 const KIND={'Paper':'논문','Journal cover':'저널 표지','Patent':'특허','Software':'소프트웨어','Award':'수상','New member':'새 구성원','Conference':'학회'};
 const RE=[
+ [/^Scroll down in the list to see (\d+) more$/,(m,a)=>`목록을 아래로 스크롤하면 ${a}개 더 볼 수 있습니다`],
  [/^(\d+) of (\d+) publications$/,(m,a,b)=>`논문 ${b}편 중 ${a}편`],
  [/^Show more \((\d+) left\)$/,(m,a)=>`더 보기 (${a}편 남음)`],
  [/^(\d+) published items?$/,(m,a)=>`공개 특허 ${a}건`],
