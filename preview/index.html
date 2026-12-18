@@ -8,7 +8,7 @@
 <meta name="description" content="M.A.T.E. Lab at KIST uses advanced and operando transmission electron microscopy to link the nanostructure of energy and electronic materials to their properties.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=23">
+<link rel="stylesheet" href="assets/site.css?v=24">
 <style>
 .hero{padding:clamp(56px,8vw,112px) max(4vw,16px) clamp(40px,5vw,72px);text-align:center}
 .hero .k{color:var(--mut);font-weight:600;font-size:17px;margin-bottom:10px}
@@ -112,7 +112,7 @@
 </div></section>
 
 <footer id="site-f"></footer>
-<script src="assets/site.js?v=23"></script>
+<script src="assets/site.js?v=24"></script>
 <script src="data/site-data.js?v=7"></script>
 <script>
 {
@@ -124,7 +124,7 @@ const AREAS=[
 ['Magnetism & spin textures','Lorentz TEM and DPC imaging of skyrmions and magnetic defects.',M.g_ndfeb,'Magnetism & Spin Textures'],
 ['Ferroelectrics & oxide interfaces','Atomic-resolution STEM of polarization, domains and 2D electron gases at oxide interfaces.',M.g_lao_sto,'Ferroelectrics & Oxide Heterostructures'],
 ['High-entropy alloys & metallic glasses','Precipitates, ordering and deformation in complex alloys at the atomic scale.',M.g_hea,'High-Entropy Alloys'],
-['Graphene, 2D & thermoelectrics','Grain boundaries, defects and atomic structure of low-dimensional and energy materials.',M.g_bi2te3,'Graphene & 2D Nanomaterials'],
+['Graphene, 2D & thermoelectrics','Grain boundaries, defects and atomic structure of low-dimensional and energy materials.',M.g_bi2te3,'Other'],
 ['Electron microscopy methods','New TEM, FIB and SEM techniques, electron-beam patterning and machine learning for image analysis.','assets/media/2025_npjComp_highlight.webp','EM Methods']];
 const GR=[["#fbfbfc", "#efece8"], ["#fbfbfc", "#ecebf1"], ["#fbfbfc", "#e8edf2"], ["#fbfbfc", "#e9eeeb"], ["#fbfbfc", "#f0eee8"], ["#fbfbfc", "#eaecef"]];
 $('#areas').innerHTML=AREAS.map(([t,d,img,tp],k)=>`<div class="card" style="--ga:${GR[k%GR.length][0]};--gb:${GR[k%GR.length][1]}"><div class="ph"><img src="${esc(img)}" alt="" loading="lazy"></div><div class="tx"><h3>${esc(t)}</h3><p>${esc(d)}</p><a class="more" href="research.html?topic=${encodeURIComponent(tp)}#explore">Papers in this area →</a></div></div>`).join('');
