@@ -8,11 +8,11 @@
 <meta name="description" content="M.A.T.E. Lab at KIST uses advanced and operando transmission electron microscopy to link the nanostructure of energy and electronic materials to their properties.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=13">
+<link rel="stylesheet" href="assets/site.css?v=31">
 <style>
 .hero{padding:clamp(56px,8vw,112px) max(4vw,16px) clamp(40px,5vw,72px);text-align:center}
 .hero .k{color:var(--mut);font-weight:600;font-size:17px;margin-bottom:10px}
-.hero h1{font-size:clamp(42px,7vw,80px);max-width:16ch;margin:0 auto}
+.hero h1{font-size:clamp(32px,5vw,58px);max-width:20ch;margin:0 auto}
 .hero .lead{margin:20px auto 0}
 .hero .btns{justify-content:center}
 .hero figure{margin:clamp(36px,5vw,64px) auto 0;max-width:1180px;position:relative;border-radius:28px;overflow:hidden;background:#000;aspect-ratio:16/8}
@@ -37,8 +37,8 @@
 .hl .j{font-size:14px;color:var(--mut);margin-top:14px}
 .hl .btns{margin-top:22px}
 .glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:16px}
-.glance div{background:var(--card);border-radius:var(--r);padding:26px 24px;box-shadow:var(--shadow)}
-.glance b{display:block;white-space:nowrap;font-size:clamp(28px,3.2vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.glance div{background:var(--card);border-radius:var(--r);padding:26px 24px;box-shadow:var(--shadow);min-width:0;container-type:inline-size}
+.glance b{display:block;white-space:nowrap;font-size:clamp(24px,2.6vw,36px);font-size:min(40px,18cqi);font-weight:700;letter-spacing:-.03em;line-height:1.1}
 .glance span{display:block;color:var(--mut);font-size:15px;margin-top:6px}
 .latest{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border-radius:999px;padding:14px 24px;box-shadow:var(--shadow);font-size:16px}
 .latest .d{color:var(--mut);font-size:14px;font-weight:600;white-space:nowrap}
@@ -61,8 +61,8 @@
 
 <section class="hero">
 <div class="k">M.A.T.E. Lab · Materials Analysis using Transmission Electron-microscopy · KIST</div>
-<h1>Seeing materials at work, atom by atom.</h1>
-<p class="lead">We use advanced transmission electron microscopy to uncover how the nanostructure of energy and electronic materials governs their properties. Our focus is operando TEM: watching materials change in real time under high-temperature electrochemical reactions.</p>
+<h1>Watching materials live, fail, and evolve, atom by atom.</h1>
+<p class="lead">We use advanced transmission electron microscopy to follow energy and electronic materials as they operate, degrade, and transform. With operando TEM, we watch them change in real time under high-temperature electrochemical conditions, linking atomic-scale structure to how devices perform and fail.</p>
 <div class="btns"><a class="btn" href="research.html">Explore our research</a><a class="btn ghost" href="#join">Join the lab</a></div>
 <figure>
 <video autoplay muted loop playsinline preload="metadata" aria-label="In-situ TEM movie recorded in our lab"><source src="assets/media/hero.mp4" type="video/mp4"></video>
@@ -72,7 +72,7 @@
 
 <section class="band"><div class="wrap areas">
 <div class="center" style="margin-bottom:40px"><h2>What we study</h2>
-<p class="lead" style="margin-top:0">One microscope, many materials. Each area links to the papers in our Research Library.</p></div>
+<p class="lead" style="margin-top:0">Through the lens of the electron microscope, we uncover the structural origins of how materials behave, from energy conversion to magnetism and beyond. Each area links to our papers in the Research Library.</p></div>
 <div class="grid" id="areas"></div>
 </div></section>
 
@@ -112,8 +112,8 @@
 </div></section>
 
 <footer id="site-f"></footer>
-<script src="assets/site.js?v=13"></script>
-<script src="data/site-data.js?v=6"></script>
+<script src="assets/site.js?v=31"></script>
+<script src="data/site-data.js?v=7"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -124,7 +124,7 @@ const AREAS=[
 ['Magnetism & spin textures','Lorentz TEM and DPC imaging of skyrmions and magnetic defects.',M.g_ndfeb,'Magnetism & Spin Textures'],
 ['Ferroelectrics & oxide interfaces','Atomic-resolution STEM of polarization, domains and 2D electron gases at oxide interfaces.',M.g_lao_sto,'Ferroelectrics & Oxide Heterostructures'],
 ['High-entropy alloys & metallic glasses','Precipitates, ordering and deformation in complex alloys at the atomic scale.',M.g_hea,'High-Entropy Alloys'],
-['Graphene, 2D & thermoelectrics','Grain boundaries, defects and atomic structure of low-dimensional and energy materials.',M.g_bi2te3,'Graphene & 2D Nanomaterials'],
+['Graphene, 2D & thermoelectrics','Grain boundaries, defects and atomic structure of low-dimensional and energy materials.',M.g_bi2te3,'Other'],
 ['Electron microscopy methods','New TEM, FIB and SEM techniques, electron-beam patterning and machine learning for image analysis.','assets/media/2025_npjComp_highlight.webp','EM Methods']];
 const GR=[["#fbfbfc", "#efece8"], ["#fbfbfc", "#ecebf1"], ["#fbfbfc", "#e8edf2"], ["#fbfbfc", "#e9eeeb"], ["#fbfbfc", "#f0eee8"], ["#fbfbfc", "#eaecef"]];
 $('#areas').innerHTML=AREAS.map(([t,d,img,tp],k)=>`<div class="card" style="--ga:${GR[k%GR.length][0]};--gb:${GR[k%GR.length][1]}"><div class="ph"><img src="${esc(img)}" alt="" loading="lazy"></div><div class="tx"><h3>${esc(t)}</h3><p>${esc(d)}</p><a class="more" href="research.html?topic=${encodeURIComponent(tp)}#explore">Papers in this area →</a></div></div>`).join('');

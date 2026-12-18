@@ -8,7 +8,7 @@
 <meta name="description" content="Images and movies from M.A.T.E. Lab's transmission electron microscopes, and photos of lab life.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=13">
+<link rel="stylesheet" href="assets/site.css?v=31">
 <style>
 .gs{margin-bottom:clamp(40px,6vw,72px)}
 .gh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
@@ -32,36 +32,51 @@ dialog img,dialog video{display:block;max-width:100%;max-height:84vh;margin:auto
 dialog p{color:#dfe6f0;font-size:14px;margin:0;padding:10px 14px}
 dialog form{position:absolute;top:8px;right:8px;z-index:1}
 dialog form button{width:44px;height:44px;border-radius:50%;border:0;background:#fffc;font-size:20px;cursor:pointer}
+.gb{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vw{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:var(--shadow);display:inline-flex;align-items:center;gap:8px}
+.vw:hover{border-color:var(--blue);color:var(--blue)}
+.vw svg{width:16px;height:16px}
+.car.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));overflow:visible;-webkit-mask-image:none;mask-image:none;gap:16px}
+.car.grid figure{width:auto}
+.car.grid figure[aria-hidden]{display:none}
+.gs.gridmode .ctl{display:none}
+@media(max-width:560px){.car.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.car.grid figcaption{font-size:12px}}
+dialog .nv{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:#fffc;font-size:20px;cursor:pointer;z-index:1}
+dialog .nv.p{left:10px}dialog .nv.n{right:10px}
 </style>
 </head>
 <body>
 <header id="site-h"></header>
 <section class="pt"><div class="wrap"><h1>Gallery</h1><p>Images and movies from our microscopes, and moments from lab life.</p></div></section>
 <section class="band" style="padding-top:8px"><div class="wrap">
-<div class="gs" id="microscope"><div class="gh"><div><h2>From the microscope</h2><p>Images and movies recorded in our lab. Select one to enlarge.</p></div><div class="ctl" data-for="mic"></div></div><div class="car" id="mic" tabindex="0" aria-label="Microscope images"></div></div>
-<div class="gs" id="lab-life"><div class="gh"><div><h2>Lab life</h2><p>Conferences, workshops and everyday moments in the lab.</p></div><div class="ctl" data-for="life"></div></div><div id="lifew"></div></div>
+<div class="gs" id="microscope"><div class="gh"><div><h2>From the microscope</h2><p>Images and movies recorded in our lab. Select one to enlarge.</p></div><div class="gb"><button class="vw" type="button" data-for="mic"></button><div class="ctl" data-for="mic"></div></div></div><div class="car" id="mic" tabindex="0" aria-label="Microscope images"></div></div>
+<div class="gs" id="lab-life"><div class="gh"><div><h2>Lab life</h2><p>Conferences, workshops and everyday moments in the lab.</p></div><div class="gb"><button class="vw" type="button" data-for="life"></button><div class="ctl" data-for="life"></div></div></div><div id="lifew"></div></div>
 </div></section>
-<dialog id="dl"><form method="dialog"><button aria-label="Close">✕</button></form><div id="dlm"></div><p id="dlc"></p></dialog>
+<dialog id="dl"><form method="dialog"><button aria-label="Close">✕</button></form><button class="nv p" id="dp" type="button" aria-label="Previous image">&#8592;</button><button class="nv n" id="dn" type="button" aria-label="Next image">&#8594;</button><div id="dlm"></div><p id="dlc"></p></dialog>
 <footer id="site-f"></footer>
-<script src="assets/site.js?v=13"></script>
+<script src="assets/site.js?v=31"></script>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const M=window.MEDIA;
 /* [image, caption, DOI or '' , 'vid' for movies] */
 const G=[
-['assets/media/2021_NPGAsia_skyrmion_2x.mp4','Lorentz TEM movie of a dense Néel-type skyrmion lattice (2× speed). NPG Asia Materials (2021)','10.1038/s41427-020-00270-z','vid'],
+['assets/media/2021_NPGAsia_skyrmion_2x.mp4','Lorentz TEM movie of a dense Néel-type skyrmion lattice (2× speed). NPG Asia Materials (2020)','10.1038/s41427-020-00270-z','vid'],
+['assets/media/g_bfo_lsmo_prl.webp','Octahedral tilts suppressed at a BiFeO₃/LSMO interface, atomic-resolution STEM. Physical Review Letters 105, 087204 (2010)','10.1103/physrevlett.105.087204'],
 ['assets/media/2024_EES_highlight.webp','LSM/YSZ interface in a solid oxide electrolysis cell with strain maps. Energy & Environmental Science (2024)','10.1039/d4ee00896k'],
 [M.g_lao_sto,'LaAlO₃/SrTiO₃ heterostructure. Applied Microscopy 51, 1 (2021)',''],
 ['assets/media/2026_AdvSci_highlight.webp','SEM and EDS maps of a degraded SOFC air electrode. Advanced Science (2026)','10.1002/advs.202516807'],
-[M.g_graphene,'CVD graphene grain map by dark-field TEM. Applied Microscopy 45 (2015)',''],
-['assets/media/2025_ACSNano_highlight.webp','Nanocatalysts on a GDC electrolyte: STEM, EDS and EELS. ACS Nano (2025)','10.1021/acsnano.5c04851'],
+['assets/media/g_graphene_annealed.webp','CVD graphene annealed at 400 °C: grain map by dark-field TEM. Applied Microscopy 45, 23–31 (2015)','10.9729/am.2015.45.1.23'],
 [M.g_ndfeb,'Magnetic defects in Nd₂Fe₁₄B. Materials Today Quantum 4, 100017 (2024)',''],
 ['assets/media/2021_ActaMat_highlight.webp','Strain maps of L2₁ precipitates in Al-Cr-Fe-Ni-Ti alloys. Acta Materialia (2021)','10.1016/j.actamat.2021.116890'],
 [M.g_hea,'High-entropy alloy, high-resolution TEM',''],
 ['assets/media/2025_npjComp_highlight.webp','Machine-learning phase and orientation maps of Y:HfO₂. npj Computational Materials (2025)','10.1038/s41524-025-01865-2'],
 [M.g_bi2te3,'Bi₂Te₃ at atomic resolution',''],
-[M.g_nano,'“NANO” written with an electron beam. RSC Advances 7, 40279 (2017)','']];
+[M.g_nano,'“NANO” written with an electron beam. RSC Advances 7, 40279 (2017)',''],
+['assets/media/g_bts_fib.webp','Microscale BTS portraits carved with a focused ion beam (SEM image). Applied Microscopy 49, 4 (2019)','10.1007/s42649-019-0006-4'],
+['assets/media/g_go_carbon.webp','Graphene oxide at atomic resolution. Carbon 91, 178–187 (2015)','10.1016/j.carbon.2015.04.082'],
+['assets/media/g_bmg_quasicrystal.webp','Icosahedral quasicrystal frozen in a bulk metallic glass, near a shear band (TEM). Materials & Design 138, 129–139 (2018)','10.1016/j.matdes.2017.10.049'],
+['assets/media/g_ytialco_apl.webp','Two amorphous phases formed by liquid phase separation in a Y–Ti–Al–Co alloy (TEM). Applied Physics Letters 85, 6353–6355 (2004)','10.1063/1.1842360']];
 const GR=[['#fbfbfc','#efece8'],['#fbfbfc','#ecebf1'],['#fbfbfc','#e8edf2'],['#fbfbfc','#e9eeeb'],['#fbfbfc','#f0eee8'],['#fbfbfc','#eaecef']];
 /* Lab life photos: [image, caption]. */
 const LIFE=[];
@@ -73,7 +88,11 @@ const PLAY='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><pat
 function carousel(id,items,cls){
  const el=document.getElementById(id);const one=items.map((it,i)=>card(it,i,id,cls)).join('');
  el.innerHTML=one+one.replace(/<figure /g,'<figure aria-hidden="true" inert ');
- let paused=still,hover=false;
+ let paused=still,hover=false,grid=false;
+ const vw=document.querySelector(`.vw[data-for="${id}"]`),gs=el.closest('.gs');
+ const GRID='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>',SLIDE='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>';
+ const vpaint=()=>{vw.innerHTML=grid?SLIDE+'<span>Slideshow</span>':GRID+'<span>View all</span>';vw.setAttribute('aria-pressed',grid)};
+ if(vw){vpaint();vw.addEventListener('click',()=>{grid=!grid;el.classList.toggle('grid',grid);gs.classList.toggle('gridmode',grid);if(!grid){el.scrollLeft=pos}vpaint()})}
  const ctl=document.querySelector(`.ctl[data-for="${id}"]`);
  ctl.innerHTML=`<button type="button" data-a="-1" aria-label="Previous">&#8592;</button><button type="button" data-a="p"></button><button type="button" data-a="1" aria-label="Next">&#8594;</button>`;
  const pb=ctl.querySelector('[data-a=p]');const paint=()=>{pb.innerHTML=paused?PLAY:PAUSE;pb.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow')};paint();
@@ -85,6 +104,7 @@ function carousel(id,items,cls){
  let last=performance.now();const SPEED=32; /* px per second */
  const tick=(t=performance.now())=>{const dt=(t-last)/1000;last=t;const half=el.scrollWidth/2;
   if(Math.abs(el.scrollLeft-pos)>2)pos=el.scrollLeft; /* user scrolled or used the arrows */
+  if(grid){last=t;requestAnimationFrame(tick);return}
   if(!paused&&!hover&&!dl.open&&!document.hidden){pos+=Math.min(dt,.1)*SPEED;el.scrollLeft=pos}
   if(half&&pos>=half){pos-=half;el.scrollLeft=pos}
   if(half&&pos<=0){pos+=half;el.scrollLeft=pos}
@@ -94,10 +114,15 @@ function carousel(id,items,cls){
 const dl=document.getElementById('dl');
 carousel('mic',G,'');
 if(LIFE.length){document.getElementById('lifew').innerHTML='<div class="car" id="life" tabindex="0" aria-label="Lab life photos"></div>';carousel('life',LIFE,'life')}
-else{document.getElementById('lifew').innerHTML='<div class="empty">Photos from conferences, workshops and lab events will appear here.</div>';document.querySelector('.ctl[data-for=life]').remove()}
-document.addEventListener('click',e=>{const b=e.target.closest('button.m');if(!b)return;const it=SETS[b.dataset.k][b.dataset.i];
+else{document.getElementById('lifew').innerHTML='<div class="empty">Photos from conferences, workshops and lab events will appear here.</div>';document.querySelector('.ctl[data-for=life]').remove();document.querySelector('.vw[data-for=life]').remove()}
+let cur=null;
+const show=(k,i)=>{const L=SETS[k];i=(i+L.length)%L.length;cur=[k,i];const it=L[i];
  document.getElementById('dlm').innerHTML=it[3]=='vid'?`<video controls autoplay muted loop playsinline><source src="${esc(it[0])}" type="video/mp4"></video>`:`<img src="${esc(it[0])}" alt="${esc(it[1])}">`;
- document.getElementById('dlc').textContent=it[1];dl.showModal()});
+ document.getElementById('dlc').textContent=it[1];if(!dl.open)dl.showModal()};
+document.addEventListener('click',e=>{const b=e.target.closest('button.m');if(!b)return;show(b.dataset.k,+b.dataset.i)});
+document.getElementById('dp').addEventListener('click',()=>cur&&show(cur[0],cur[1]-1));
+document.getElementById('dn').addEventListener('click',()=>cur&&show(cur[0],cur[1]+1));
+dl.addEventListener('keydown',e=>{if(!cur)return;if(e.key=='ArrowRight')show(cur[0],cur[1]+1);if(e.key=='ArrowLeft')show(cur[0],cur[1]-1)});
 dl.addEventListener('click',e=>{if(e.target==dl)dl.close()});
 dl.addEventListener('close',()=>{document.getElementById('dlm').innerHTML=''});
 }

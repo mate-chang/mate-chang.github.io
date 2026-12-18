@@ -95,8 +95,21 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 .toast.on{opacity:1}
 @media(max-width:860px){.hero .wrap,.explore,.join>.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static}}
 @media(max-width:560px){.topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.cov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cov a{display:flex;flex-direction:column;color:var(--ink);background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;transition:transform .25s}
+.cov a:hover{text-decoration:none;transform:translateY(-4px)}
+.cov .im{aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#f0f0f2}
+.cov .im.dark{background:#0d0d10;display:flex;align-items:center}
+.cov .im img{width:100%;height:100%;object-fit:cover;display:block}
+.cov .im.dark img{height:auto;object-fit:contain}
+.cov .j{font-weight:600;font-size:15px;margin-top:14px}
+.cov .v{font-size:13px;color:var(--mut);margin-top:2px}
+.cov .t{font-size:14px;color:var(--mut);margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cov .go{font-size:14px;font-weight:600;color:var(--blue);margin-top:auto;padding-top:12px}
+@media(max-width:860px){.cov{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(max-width:480px){.cov{grid-template-columns:minmax(0,1fr)}.cov .im{max-width:300px;margin:0 auto;width:100%}}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=13">
+<link rel="stylesheet" href="assets/site.css?v=31">
 </head>
 <body>
 <header id="site-h"></header>
@@ -118,9 +131,17 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 </div>
 </div></section>
 <section class="band" id="highlights"><div class="wrap">
-<div class="row"><div><h2>Research highlights</h2><div class="note">Original figures and movies from our papers. Hover to pause.</div></div>
+<div class="row"><div><h2>Research highlights</h2><div class="note">Original figures and movies from our papers. Hover to pause.<br><small>Selected from papers published in the last five years.</small></div></div>
 <div class="arrows"><button id="hp" aria-label="Previous">&#8592;</button> <button id="hpz" type="button"></button> <button id="hn" aria-label="Next">&#8594;</button></div></div>
 <div class="hl" id="hl"></div>
+</div></section>
+<section class="band" id="covers" style="padding-top:0"><div class="wrap">
+<h2>Journal covers</h2><div class="note" style="margin-bottom:22px">Our work featured on journal covers. Select a cover to open the paper.</div>
+<div class="cov">
+<a href="https://doi.org/10.1021/acsnano.5c04851" target="_blank" rel="noopener"><div class="im"><img src="assets/media/cover_2025_ACSNano.webp" alt="ACS Nano cover, volume 19, issue 24" loading="lazy"></div><div class="j">ACS Nano · 2025</div><div class="v">Vol. 19, Issue 24, 22301–22314</div><div class="t">Nanocatalyst-Mediated Space Charge Orchestration to Enable Highly Efficient Interfacial Electron Transport in High-Temperature Electrochemical Devices</div><div class="go">Read the paper ↗</div></a>
+<a href="https://doi.org/10.1039/d4ee00896k" target="_blank" rel="noopener"><div class="im dark"><img src="assets/media/cover_2024_EES.webp" alt="Energy and Environmental Science cover artwork" loading="lazy"></div><div class="j">Energy &amp; Environmental Science · 2024</div><div class="v">Vol. 17, Issue 15, 5410–5420</div><div class="t">Unveiling the high-temperature degradation mechanism of solid oxide electrolysis cells through direct imaging of nanoscale interfacial phenomena</div><div class="go">Read the paper ↗</div></a>
+<a href="https://doi.org/10.1063/1.3623779" target="_blank" rel="noopener"><div class="im"><img src="assets/media/cover_2011_JAP.webp" alt="Journal of Applied Physics cover, volume 110, number 5" loading="lazy"></div><div class="j">Journal of Applied Physics · 2011</div><div class="v">Vol. 110, Issue 5, 052014</div><div class="t">Watching domains grow: In-situ studies of polarization switching by combined scanning probe and scanning transmission electron microscopy</div><div class="go">Read the paper ↗</div></a>
+</div>
 </div></section>
 <section class="band soft" id="topics"><div class="wrap">
 <h2>Research topics</h2><p class="note" style="margin-top:0">Choose a topic to filter the library below.</p>
@@ -158,13 +179,13 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 </div></section>
 <footer id="site-f"></footer>
 <div class="toast" id="toast" role="status"></div>
-<script src="assets/site.js?v=13"></script>
-<script src="data/site-data.js?v=6"></script>
+<script src="assets/site.js?v=31"></script>
+<script src="data/site-data.js?v=7"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TOP=['Fuel Cells & Electrolysis', 'Magnetism & Spin Textures', 'Ferroelectrics & Oxide Heterostructures', 'High-Entropy Alloys', 'Metallic Glasses', 'Hydrogen', 'Energy Storage & Thermoelectrics', 'Graphene & 2D Nanomaterials', 'Atmospheric Particle Analysis', 'EM Methods', 'Other'];
+const TOP=['Fuel Cells & Electrolysis', 'Magnetism & Spin Textures', 'Ferroelectrics & Oxide Heterostructures', 'High-Entropy Alloys', 'Metallic Glasses', 'Hydrogen', 'Atmospheric Particle Analysis', 'EM Methods', 'Other'];
 const COL=['#c1121f','#7b2cbf','#0b4f8a','#2a9d8f','#6d597a','#0096c7','#e07a00','#3a86ff','#bc4749','#555c6b','#adb5bd'];
 const HL=[
 ['10.1039/d4ee00896k','Seeing how electrolysis cells wear out at high temperature','Direct nanoscale imaging of interfacial degradation in solid oxide electrolysis cells under operating conditions.'],
@@ -180,6 +201,7 @@ const LP=[
 ['Atomic-resolution STEM of oxides',['10.1021/nn1011539','10.1002/adma.201004641','10.1039/c7ra06353a','10.1016/j.micron.2019.102755','10.1038/s41524-025-01865-2']]];
 let P=[],st={q:'',tp:new Set(),tc:new Set(),rl:new Set(),y0:0,y1:9999,nw:false,v:'list',sort:'y',n:25,open:-1};
 const INL=window.INL;const PAT=window.PAT;
+const MERGE={'Energy Storage & Thermoelectrics':'Other','Graphene & 2D Nanomaterials':'Other'}; /* shown under Other */
 const TPR=[['Fuel Cells & Electrolysis',/solid oxide|soec|sofc|electroly[sz]|fuel cell|ceria|electrocatal|co ?2 electrolysis|coelectrolysis|nanocatalyst|space charge|exsolution|proton[- ]conduct/],['Magnetism & Spin Textures',/magnet|skyrmion|exchange bias|fege|nd2fe14b|cr2te3|helimagnetic/],['Ferroelectrics & Oxide Heterostructures',/ferroelectric|polariz|bifeo|laalo|srtio|2deg|hfo|hafnia|perovskite|oxide film|lao\/sto|zno|misfit|octahedral|epitax|domain|resistive|resistance switching|dielectric|nanosheet|vo2|complex oxide/],['High-Entropy Alloys',/high[- ]entropy|multi-principal|complex concentrated|medium.entropy/],['Metallic Glasses',/metallic glass|amorphous|glass[- ]forming|glassy|be22\.5|quasicrystal|icosahedral|aperiodic|al-cu-fe|liquid phase separat/],['Hydrogen',/hydrogen|hydride|dehydrogen/],['Energy Storage & Thermoelectrics',/battery|lithium|sodium|thermoelectric|supercapac|bi2te3|telluride/],['Graphene & 2D Nanomaterials',/graphene|graphite|tio ?2|nanotube|upconversion/],['Atmospheric Particle Analysis',/atmospheric (pb|lead|particle|pollut|aerosol|dust|environment)|\bdust\b|particulate|brake|pollution|chromate|filter|aerosol|fine particle/],['EM Methods',/operando|in[- ]situ (tem|stem|heating|straining|biasing|transmission|electron|observation|stud|scanning|experiment|microscop|analys|imaging|characteri)|real[- ]time (observ|imaging|tem)|electron[- ]beam|differential phase contrast|column shape|neural network|machine learning|deep learning|sample preparation|specimen preparation|dark-field|thinking microscope|light atoms|calibration|sculpt|aberration|focused ion beam|\bfib\b|\bsem\b|scanning electron microscop|sem-eds|\beds\b|holograph|tomograph|4d-stem|ptychograph|lorentz|automated/]];
 const TCR=[['In-situ/Operando TEM',/in[- ]situ|operando|real-time/],['STEM-HAADF / Z-contrast',/stem|z-contrast|haadf|column/],['EELS',/eels|energy[- ]loss/],['DPC / Lorentz TEM',/differential phase|lorentz|skyrmion|magnetic (domain|texture|defect)/],['Electron-beam patterning',/electron[- ]beam induced|sculpt|convergent electron/],['Machine learning',/machine learning|neural network/]];
 const tag=(s,T)=>{s=s.toLowerCase();const o=T.filter(([n,re])=>re.test(s)).map(x=>x[0]);return o};
@@ -193,7 +215,7 @@ const au=w.authorships.map((a,k)=>{const n=(a.author&&a.author.display_name)||a.
 const ab=inv(w.abstract_inverted_index);return {y:YR[(w.doi||'').replace('https://doi.org/','').toLowerCase()]||w.publication_year,t:w.title.replace(/\s+/g,' '),a:au.join('; '),j:(w.primary_location&&w.primary_location.source&&w.primary_location.source.display_name)||'',v:b.volume||'',i:b.issue||'',p:(b.first_page||'')+(b.last_page&&b.last_page!=b.first_page?'-'+b.last_page:''),doi:(w.doi||'').replace('https://doi.org/',''),role:pi&&pi[1]?'Corresponding':(pi&&pi[0]==0?'First author':'Co-author'),c:w.cited_by_count,ab:ab.length>700?ab.slice(0,700)+'…':ab,oa:(w.open_access&&w.open_access.is_oa&&w.open_access.oa_url)||'',new:nw.has(id),_s:w.title+' '+ab}})}catch(e){$('#cnt').textContent='Live data could not load; showing the saved list.'}
 L=L.concat(INL.extra.map(x=>Object.assign({ab:'',oa:'',new:false,_s:x.t},x)));
 const OPX=['10.1039/d0ee01680b','10.1039/d4ta02923b','10.1039/d3ta05534e','10.1039/d4ee00896k','10.1021/acsnano.5c04851','10.1002/advs.202516807'];
- L.forEach(p=>{p.tp=tag(p._s,TPR);if(OPX.includes((p.doi||'').toLowerCase()))['Fuel Cells & Electrolysis','EM Methods'].forEach(t=>p.tp.includes(t)||p.tp.push(t));if(!p.tp.length)p.tp=['Other'];p.tc=tag(p._s,TCR);delete p._s});
+ L.forEach(p=>{p.tp=tag(p._s,TPR);if(OPX.includes((p.doi||'').toLowerCase()))['Fuel Cells & Electrolysis','EM Methods'].forEach(t=>p.tp.includes(t)||p.tp.push(t));p.tp=[...new Set(p.tp.map(t=>MERGE[t]||t))];if(!p.tp.length)p.tp=['Other'];p.tc=tag(p._s,TCR);delete p._s});
 return L.sort((a,b)=>b.y-a.y)}
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)};
 /* lattice picture */
