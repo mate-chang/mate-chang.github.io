@@ -27,7 +27,7 @@ const KO={
 'In-situ TEM movie recorded in our lab':'연구실에서 촬영한 in-situ TEM 영상',
 'publications':'논문','years of research':'연구 기간','patent families':'특허 패밀리',
 'What we study':'연구 분야',
-'One microscope, many materials. Each area links to the papers in our Research Library.':'하나의 현미경으로 다양한 소재를 연구합니다. 분야를 누르면 연구 라이브러리의 관련 논문으로 이동합니다.',
+'Through the lens of the electron microscope, we uncover the structural origins of how materials behave, from energy conversion to magnetism and beyond. Each area links to our papers in the Research Library.':'전자현미경이라는 렌즈로, 에너지 변환에서 자성까지 소재가 보여 주는 다양한 물성의 구조적 기원을 밝힙니다. 각 분야를 누르면 연구 라이브러리의 관련 논문으로 이어집니다.',
 'Fuel cells & electrolysis':'연료전지·수전해',
 'Operando TEM of solid oxide cells: how electrodes and interfaces degrade while the cell runs.':'고체산화물 셀의 오페란도 TEM: 셀이 작동하는 동안 전극과 계면이 어떻게 열화되는지 관찰합니다.',
 'Papers in this area →':'이 분야 논문 보기 →',
