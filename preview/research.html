@@ -265,7 +265,7 @@ const ys=[...new Set(P.map(p=>p.y))].sort((a,b)=>a-b);
 $('#y0').innerHTML=ys.map(y=>`<option>${y}</option>`).join('');$('#y1').innerHTML=ys.map(y=>`<option ${y==ys.at(-1)?'selected':''}>${y}</option>`).join('');
 st.y0=ys[0];st.y1=ys.at(-1);
 const pc=P.filter(p=>p.role=='Corresponding').length,cs=P.reduce((s,p)=>s+(p.c||0),0);
-$('#stats').innerHTML=[[P.length,'publications'],['2002–'+ys.at(-1),'years of research'],[cs.toLocaleString('en-US'),'citations']].map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('');
+$('#stats').innerHTML=[[P.length,'publications'],['2002–'+new Date().getFullYear(),'years of research'],[cs.toLocaleString('en-US'),'citations']].map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('');
 const cnt=t=>P.filter(p=>p.tp.includes(t)).length;
 const TOPS=[TOP[0],...TOP.slice(1).filter(t=>t!='Other').sort((a,b)=>cnt(b)-cnt(a)),'Other'];
  $('#tp').innerHTML=TOPS.map(t=>`<button data-t="${esc(t)}"><span>${esc(t)}</span><b>${cnt(t)}</b></button>`).join('');
