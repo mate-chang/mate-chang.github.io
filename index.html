@@ -8,7 +8,7 @@
 <meta name="description" content="M.A.T.E. Lab at KIST uses advanced and operando transmission electron microscopy to link the nanostructure of energy and electronic materials to their properties.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=31">
+<link rel="stylesheet" href="assets/site.css?v=40">
 <style>
 .hero{padding:clamp(56px,8vw,112px) max(4vw,16px) clamp(40px,5vw,72px);text-align:center}
 .hero .k{color:var(--mut);font-weight:600;font-size:17px;margin-bottom:10px}
@@ -26,6 +26,7 @@
 .areas .card .tx{padding:28px 28px 18px}
 .areas .card .ph{margin:0 22px 22px;border-radius:16px;aspect-ratio:16/11;box-shadow:0 1px 6px rgba(0,0,0,.08)}
 .areas .card .ph img{object-fit:contain}
+.areas .card .ph img[src*="atmos"]{object-fit:cover}
 .areas .card h3{font-size:22px}
 .row{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:24px}
 .hl{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:clamp(20px,3vw,36px)}
@@ -54,6 +55,7 @@
 .join p{color:#ffffffd9;font-size:18px;max-width:56ch}
 .join a{color:#fff;text-decoration:underline}
 @media(max-width:860px){.join{grid-template-columns:minmax(0,1fr)}}
+.areas .card .ph.pp{background:radial-gradient(circle at 22% 30%,rgba(120,120,130,.55) 0 7px,transparent 8px),radial-gradient(circle at 64% 22%,rgba(120,120,130,.4) 0 4px,transparent 5px),radial-gradient(circle at 78% 64%,rgba(120,120,130,.5) 0 10px,transparent 11px),radial-gradient(circle at 38% 72%,rgba(120,120,130,.35) 0 5px,transparent 6px),radial-gradient(circle at 52% 46%,rgba(120,120,130,.45) 0 3px,transparent 4px),radial-gradient(circle at 12% 80%,rgba(120,120,130,.3) 0 3px,transparent 4px),linear-gradient(160deg,var(--card),var(--bg))}
 </style>
 </head>
 <body>
@@ -97,8 +99,8 @@
 </div></section>
 
 <section class="band" id="join"><div class="wrap join">
-<div><h2>Join the lab</h2><p>We welcome people who want to see materials at work, atom by atom, with in-situ and operando TEM.</p>
-<ul><li><b>Graduate students</b> · M.S. and Ph.D. through UST at KIST</li><li><b>Postdoctoral researchers</b> · Ph.D. in materials science, physics or chemistry</li><li><b>Research interns</b> · hands-on electron microscopy</li></ul></div>
+<div><h2>Join the lab</h2><p>We welcome people who want to watch materials live, fail, and evolve, atom by atom, with in-situ and operando TEM.</p>
+<ul><li><b>Graduate students</b> · M.S. and Ph.D. through UST, KIST joint programs and more</li><li><b>Postdoctoral researchers</b> · Ph.D. with TEM research experience</li><li><b>Research interns</b> · hands-on electron microscopy</li></ul></div>
 <div style="font-size:18px"><a class="btn" style="background:#fff;color:var(--blue);text-decoration:none" href="mailto:almacore@kist.re.kr?subject=Joining%20M.A.T.E.%20Lab">Email Dr. Hye Jung Chang</a><br><br><a href="news.html#join">See open positions</a><br><br>Current students: start with the <a href="research.html#learn">reading paths</a>.</div>
 </div></section>
 
@@ -112,7 +114,7 @@
 </div></section>
 
 <footer id="site-f"></footer>
-<script src="assets/site.js?v=31"></script>
+<script src="assets/site.js?v=40"></script>
 <script src="data/site-data.js?v=7"></script>
 <script>
 {
@@ -124,10 +126,10 @@ const AREAS=[
 ['Magnetism & spin textures','Lorentz TEM and DPC imaging of skyrmions and magnetic defects.',M.g_ndfeb,'Magnetism & Spin Textures'],
 ['Ferroelectrics & oxide interfaces','Atomic-resolution STEM of polarization, domains and 2D electron gases at oxide interfaces.',M.g_lao_sto,'Ferroelectrics & Oxide Heterostructures'],
 ['High-entropy alloys & metallic glasses','Precipitates, ordering and deformation in complex alloys at the atomic scale.',M.g_hea,'High-Entropy Alloys'],
-['Graphene, 2D & thermoelectrics','Grain boundaries, defects and atomic structure of low-dimensional and energy materials.',M.g_bi2te3,'Other'],
+['Atmospheric particle analysis','SEM-EDS and TEM of fine dust and airborne particles: where they come from and what they are made of.','assets/media/g_atmos_dust.webp','Atmospheric Particle Analysis'],
 ['Electron microscopy methods','New TEM, FIB and SEM techniques, electron-beam patterning and machine learning for image analysis.','assets/media/2025_npjComp_highlight.webp','EM Methods']];
 const GR=[["#fbfbfc", "#efece8"], ["#fbfbfc", "#ecebf1"], ["#fbfbfc", "#e8edf2"], ["#fbfbfc", "#e9eeeb"], ["#fbfbfc", "#f0eee8"], ["#fbfbfc", "#eaecef"]];
-$('#areas').innerHTML=AREAS.map(([t,d,img,tp],k)=>`<div class="card" style="--ga:${GR[k%GR.length][0]};--gb:${GR[k%GR.length][1]}"><div class="ph"><img src="${esc(img)}" alt="" loading="lazy"></div><div class="tx"><h3>${esc(t)}</h3><p>${esc(d)}</p><a class="more" href="research.html?topic=${encodeURIComponent(tp)}#explore">Papers in this area →</a></div></div>`).join('');
+$('#areas').innerHTML=AREAS.map(([t,d,img,tp],k)=>`<div class="card" style="--ga:${GR[k%GR.length][0]};--gb:${GR[k%GR.length][1]}">${img?`<div class="ph"><img src="${esc(img)}" alt="" loading="lazy"></div>`:`<div class="ph pp" aria-hidden="true"></div>`}<div class="tx"><h3>${esc(t)}</h3><p>${esc(d)}</p><a class="more" href="research.html?topic=${encodeURIComponent(tp)}#explore">Papers in this area →</a></div></div>`).join('');
 const papers=(window.OA||[]).length+((window.INL||{}).extra||[]).length;
 const inc=new Set((window.INL||{}).inc||[]);const shown=(window.OA||[]).filter(w=>inc.has(w.id.split('/').pop()));
 const cites=shown.reduce((t,w)=>t+(w.cited_by_count||0),0);
