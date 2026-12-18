@@ -65,7 +65,7 @@ const KO={
 'Latest news':'최신 소식','All news →':'전체 소식 보기 →',
 'We welcome people who want to see materials at work, atom by atom, with in-situ and operando TEM.':'in-situ·오페란도 TEM으로 작동하는 소재를 원자 단위로 들여다보고 싶은 분을 환영합니다.',
 'Graduate students':'대학원생','· M.S. and Ph.D. through UST at KIST':'· UST KIST 스쿨 석사·박사 과정',
-'Postdoctoral researchers':'박사후연구원',
+'Postdoctoral researchers':'박사후연구원','SEM / FIB':'SEM / FIB','3D atom probe reconstruction of nanoscale phase separation in a CrFeCoNiCu high-entropy alloy (supplementary movie, CC BY-NC). Materials & Design 259, 114790 (2025)':'CrFeCoNiCu 고엔트로피 합금의 나노 상분리를 보여 주는 3D 원자 탐침 재구성 영상(보조 영상, CC BY-NC). Materials & Design 259, 114790 (2025)','Sample preparation':'시료 준비','3D atom probe':'3D 원자 탐침(atom probe)','Atomic-resolution STEM imaging':'원자 분해능 STEM 이미징',
 'Oxide single crystals grown directly on silicon chips':'실리콘 칩 위에 직접 키운 산화물 단결정',
 'Published in Materials Today: BEOL-compatible monolithic integration of property-tunable complex oxide single crystals on Si.':'Materials Today 게재: BEOL 공정과 호환되는, 물성 조절이 가능한 복합 산화물 단결정의 Si 위 모놀리식 집적.',
 'How nickel nanoparticles exsolve from SrTiO₃':'SrTiO₃에서 니켈 나노입자가 용출되는 과정',
