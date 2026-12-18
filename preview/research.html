@@ -109,7 +109,7 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 @media(max-width:860px){.cov{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 @media(max-width:480px){.cov{grid-template-columns:minmax(0,1fr)}.cov .im{max-width:300px;margin:0 auto;width:100%}}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=58">
+<link rel="stylesheet" href="assets/site.css?v=59">
 </head>
 <body>
 <header id="site-h"></header>
@@ -180,7 +180,7 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 </div></section>
 <footer id="site-f"></footer>
 <div class="toast" id="toast" role="status"></div>
-<script src="assets/site.js?v=58"></script>
+<script src="assets/site.js?v=59"></script>
 <script src="data/site-data.js?v=9"></script>
 <script>
 {
@@ -205,9 +205,10 @@ const LP=[
 let P=[],st={q:'',tp:new Set(),tc:new Set(),rl:new Set(),y0:0,y1:9999,nw:false,v:'list',sort:'y',n:25,open:-1};
 const INL=window.INL;const PAT=window.PAT;
 const MERGE={'Energy Storage & Thermoelectrics':'Other','Graphene & 2D Nanomaterials':'Other','Hydrogen':'Other'}; /* shown under Other */
+/* Tagging rules: see README.md "Research Library tagging rules" (agreed with the P.I.). */
 const TPR=[['Fuel Cells & Electrolysis',/solid oxide|soec|sofc|electroly[sz]|fuel cell|ceria|electrocatal|co ?2 electrolysis|coelectrolysis|nanocatalyst|space charge|exsolution|proton[- ]conduct/],['Magnetism & Spin Textures',/magnet|skyrmion|exchange bias|fege|nd2fe14b|cr2te3|helimagnetic/],['Ferroelectrics & Oxide Heterostructures',/ferroelectric|polariz|bifeo|laalo|srtio|2deg|hfo|hafnia|perovskite|lao\/sto|zno|octahedral|domain wall|resistive switching|resistance switching|dielectric|nanosheet|vo2|complex oxide|indium tin oxide/],['High-Entropy Alloys',/high[- ]entropy|multi-principal|complex concentrated|medium.entropy/],['Metallic Glasses',/metallic glass|amorphous|glass[- ]forming|glassy|be22\.5|quasicrystal|icosahedral|aperiodic|al-cu-fe|liquid phase separat/],['Hydrogen',/hydrogen|hydride|dehydrogen/],['Energy Storage & Thermoelectrics',/battery|lithium|sodium|thermoelectric|supercapac|bi2te3|telluride/],['Graphene & 2D Nanomaterials',/graphene|graphite|tio ?2|nanotube|upconversion/],['Atmospheric Particle Analysis',/atmospheric (pb|lead|particle|pollut|aerosol|dust|environment)|\bdust\b|particulate|brake|pollution|chromate|filter|aerosol|fine particle/]];
 /* EM Methods: only papers whose TITLE is about a microscopy technique (in-situ/operando, DPC/Lorentz, ML, e-beam patterning, FIB/SEM, atomic STEM imaging). Papers that only use TEM as a tool are not tagged. */
-const EMRE=/operando|in[- ]situ (tem|stem|heating|straining|biasing|transmission|electron|observation|stud|scanning|experiment|microscop|analys|imaging|characteri)|real[- ]time (observ|imaging|tem)|electron[- ]beam|differential phase contrast|column shape|neural network|machine learning|deep learning|sample preparation|specimen preparation|dark-field|thinking microscope|z-contrast|atomically resolved|atomic-resolution|atomic resolution|light atoms|calibration|sculpt|aberration|focused ion beam|\bfib\b|\bsem\b|scanning electron microscop|sem-eds|\beds\b|holograph|tomograph|4d-stem|ptychograph|lorentz|automated/;
+const EMRE=/operando|in[- ]situ (tem|stem|heating|straining|biasing|transmission|electron|observation|stud|scanning|experiment|microscop|analys|imaging|characteri)|real[- ]time (observ|imaging|tem)|electron[- ]beam|differential phase contrast|column shape|neural network|machine learning|deep learning|sample preparation|specimen preparation|dark-field|thinking microscope|z-contrast|atomically resolved|atomic-resolution|atomic resolution|light atoms|calibration|sculpt|aberration|atom probe|focused ion beam|\bfib\b|\bsem\b|scanning electron microscop|sem-eds|\beds\b|holograph|tomograph|4d-stem|ptychograph|lorentz|automated/;
 const TCR=[['In-situ/Operando TEM',/operando|in[- ]situ (tem|stem|heating|straining|biasing|transmission|electron|observation|stud|scanning|experiment|microscop|imaging|tensile|compression|cooling|annealing)|real[- ]time (observ|imaging|tem)/],['Atomic-resolution STEM imaging',/atomic[- ]resolution|atomically resolved|atomic column|column shape|atomic[- ]scale (stem|imag|z-contrast|haadf)|z-contrast (stem|imag|scanning)|aberration[- ]corrected (stem|scanning)|light atoms|sub-?(å|a)ngstr/],['EELS',/\beels\b|energy[- ]loss/],['DPC / Lorentz TEM',/differential phase|\bdpc\b|lorentz|skyrmion|magnetic (domain|texture|defect)/],['Electron-beam patterning',/electron[- ]beam induced|sculpt|convergent electron/],['Machine learning',/machine learning|neural network|deep learning/],['SEM / FIB',/\bsem\b|scanning electron microscop|focused ion beam|\bfib\b|sem-eds/],['Sample preparation',/sample preparation|specimen preparation|lift-out/],['3D atom probe',/atom probe|\bapt\b|3dap|tomographic atom/]];
 const tag=(s,T)=>{s=s.toLowerCase();const o=T.filter(([n,re])=>re.test(s)).map(x=>x[0]);return o};
 const inv=ai=>{if(!ai)return '';const a=[];for(const[w,ps]of Object.entries(ai))for(const p of ps)a[p]=w;return a.join(' ')};
