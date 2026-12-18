@@ -36,7 +36,7 @@ button{cursor:pointer}
 .hl .j{font-size:13px;color:var(--mut);font-weight:600}
 .row{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:24px}
 .arrows button{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--shadow);color:var(--ink);display:inline-grid;place-items:center;vertical-align:middle}
-.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:14px}
+.topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}@media(max-width:900px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .topics button{text-align:left;padding:20px;border:2px solid transparent;border-radius:var(--r);background:var(--card);min-height:112px;display:flex;flex-direction:column;justify-content:space-between;font-weight:500;transition:transform .2s}
 .topics button:hover{transform:translateY(-2px)}
 .topics button.sel{border-color:var(--blue)}
@@ -109,7 +109,7 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 @media(max-width:860px){.cov{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 @media(max-width:480px){.cov{grid-template-columns:minmax(0,1fr)}.cov .im{max-width:300px;margin:0 auto;width:100%}}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=57">
+<link rel="stylesheet" href="assets/site.css?v=58">
 </head>
 <body>
 <header id="site-h"></header>
@@ -180,7 +180,7 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 </div></section>
 <footer id="site-f"></footer>
 <div class="toast" id="toast" role="status"></div>
-<script src="assets/site.js?v=57"></script>
+<script src="assets/site.js?v=58"></script>
 <script src="data/site-data.js?v=9"></script>
 <script>
 {
