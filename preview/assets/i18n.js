@@ -202,7 +202,7 @@ const KO={
 'Microscale BTS portraits carved with a focused ion beam (SEM image). Applied Microscopy 49, 4 (2019)':'집속이온빔으로 새긴 마이크로 크기의 BTS 초상 (SEM 이미지). Applied Microscopy 49, 4 (2019)',
 'Conferences, workshops and everyday moments in the lab.':'학회, 워크숍, 그리고 연구실의 평범한 하루.',
 'Photos from conferences, workshops and lab events will appear here.':'학회, 워크숍, 연구실 행사 사진이 이곳에 올라갈 예정입니다.',
-'Pause slideshow':'자동 넘김 멈추기','Play slideshow':'자동 넘김 재생','Microscope images':'현미경 이미지','Lab life photos':'연구실 일상 사진',
+'Pause slideshow':'자동 넘김 멈추기','View all':'한눈에 보기','Slideshow':'슬라이드로 보기','Play slideshow':'자동 넘김 재생','Microscope images':'현미경 이미지','Lab life photos':'연구실 일상 사진',
 
 // news page
 'News and notices':'소식과 공지',
