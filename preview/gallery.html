@@ -8,7 +8,7 @@
 <meta name="description" content="Images and movies from M.A.T.E. Lab's transmission electron microscopes, and photos of lab life.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=55">
+<link rel="stylesheet" href="assets/site.css?v=56">
 <style>
 .gs{margin-bottom:clamp(40px,6vw,72px)}
 .gh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
@@ -54,7 +54,7 @@ dialog .nv.p{left:10px}dialog .nv.n{right:10px}
 </div></section>
 <dialog id="dl"><form method="dialog"><button aria-label="Close">✕</button></form><button class="nv p" id="dp" type="button" aria-label="Previous image">&#8592;</button><button class="nv n" id="dn" type="button" aria-label="Next image">&#8594;</button><div id="dlm"></div><p id="dlc"></p></dialog>
 <footer id="site-f"></footer>
-<script src="assets/site.js?v=55"></script>
+<script src="assets/site.js?v=56"></script>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -95,7 +95,7 @@ function carousel(id,items,cls){
  const vpaint=()=>{vw.innerHTML=grid?SLIDE+'<span>Slideshow</span>':GRID+'<span>View all</span>';vw.setAttribute('aria-pressed',grid)};
  if(vw){vpaint();vw.addEventListener('click',()=>{grid=!grid;el.classList.toggle('grid',grid);gs.classList.toggle('gridmode',grid);if(!grid){el.scrollLeft=pos}vpaint()})}
  const ctl=document.querySelector(`.ctl[data-for="${id}"]`);
- ctl.innerHTML=`<button type="button" data-a="-1" aria-label="Previous">&#8592;</button><button type="button" data-a="p"></button><button type="button" data-a="1" aria-label="Next">&#8594;</button>`;
+ ctl.innerHTML=`<button type="button" data-a="p"></button>`;
  const pb=ctl.querySelector('[data-a=p]');const paint=()=>{pb.innerHTML=paused?PLAY:PAUSE;pb.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow')};paint();
  ctl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a=='p'){paused=!paused;paint();return}el.scrollBy({left:+b.dataset.a*el.querySelector('figure').offsetWidth*1.05,behavior:'smooth'})});
  el.addEventListener('mouseenter',()=>hover=true);el.addEventListener('mouseleave',()=>hover=false);
