@@ -8,7 +8,7 @@
 <meta name="description" content="M.A.T.E. Lab at KIST uses advanced and operando transmission electron microscopy to link the nanostructure of energy and electronic materials to their properties.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=59">
+<link rel="stylesheet" href="assets/site.css?v=61">
 <style>
 .hero{padding:clamp(56px,8vw,112px) max(4vw,16px) clamp(40px,5vw,72px);text-align:center}
 .hero .k{color:var(--mut);font-weight:600;font-size:17px;margin-bottom:10px}
@@ -114,7 +114,7 @@
 </div></section>
 
 <footer id="site-f"></footer>
-<script src="assets/site.js?v=59"></script>
+<script src="assets/site.js?v=61"></script>
 <script src="data/site-data.js?v=9"></script>
 <script>
 {
@@ -132,8 +132,8 @@ const GR=[["#fbfbfc", "#efece8"], ["#fbfbfc", "#ecebf1"], ["#fbfbfc", "#e8edf2"]
 $('#areas').innerHTML=AREAS.map(([t,d,img,tp],k)=>`<div class="card" style="--ga:${GR[k%GR.length][0]};--gb:${GR[k%GR.length][1]}">${img?`<div class="ph"><img src="${esc(img)}" alt="" loading="lazy"></div>`:`<div class="ph pp" aria-hidden="true"></div>`}<div class="tx"><h3>${esc(t)}</h3><p>${esc(d)}</p><a class="more" href="research.html?topic=${encodeURIComponent(tp)}#explore">Papers in this area →</a></div></div>`).join('');
 const papers=(window.OA||[]).length+((window.INL||{}).extra||[]).length;
 const inc=new Set((window.INL||{}).inc||[]);const shown=(window.OA||[]).filter(w=>inc.has(w.id.split('/').pop()));
-const cites=shown.reduce((t,w)=>t+(w.cited_by_count||0),0);
-$('#glance').innerHTML=[[papers,'publications'],[cites.toLocaleString('en-US'),'citations (OpenAlex)'],['2002–'+new Date().getFullYear(),'years of research'],['21','patent families'],['11','granted patents (8 KR, 3 US)']].map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+const cites=shown.reduce((t,w)=>t+(w.cited_by_count||0),0)+((window.INL&&INL.extra)||[]).reduce((t,x)=>t+(x.c||0),0);
+$('#glance').innerHTML=[[papers,'publications'],[cites.toLocaleString('en-US'),'citations'],['2002–'+new Date().getFullYear(),'years of research'],['21','patent families'],['11','granted patents (8 KR, 3 US)']].map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
 const L=(window.NEWS||[]).slice().sort((a,b)=>b.date.localeCompare(a.date))[0];
 if(L)$('#latest').innerHTML=`<span class="d">Latest news</span><span class="d">${esc(L.kind)} · ${esc(L.date)}</span><a class="t" href="${esc(L.link||'news.html')}">${esc(L.title)}</a><a class="all" href="news.html">All news →</a>`;
 }

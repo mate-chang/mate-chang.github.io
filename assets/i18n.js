@@ -65,7 +65,7 @@ const KO={
 'Latest news':'최신 소식','All news →':'전체 소식 보기 →',
 'We welcome people who want to see materials at work, atom by atom, with in-situ and operando TEM.':'in-situ·오페란도 TEM으로 작동하는 소재를 원자 단위로 들여다보고 싶은 분을 환영합니다.',
 'Graduate students':'대학원생','· M.S. and Ph.D. through UST at KIST':'· UST KIST 스쿨 석사·박사 과정',
-'Postdoctoral researchers':'박사후연구원','SEM / FIB':'SEM / FIB','3D atom probe reconstruction of nanoscale phase separation in a CrFeCoNiCu high-entropy alloy (supplementary movie, CC BY-NC). Materials & Design 259, 114790 (2025)':'CrFeCoNiCu 고엔트로피 합금의 나노 상분리를 보여 주는 3D 원자 탐침 재구성 영상(보조 영상, CC BY-NC). Materials & Design 259, 114790 (2025)','Sample preparation':'시료 준비','3D atom probe':'3D 원자 탐침(atom probe)','Atomic-resolution STEM imaging':'원자 분해능 STEM 이미징',
+'Postdoctoral researchers':'박사후연구원','SEM / FIB':'SEM / FIB','citations':'인용','3D atom probe reconstruction of nanoscale phase separation in a CrFeCoNiCu high-entropy alloy (supplementary movie, CC BY-NC). Materials & Design 259, 114790 (2025)':'CrFeCoNiCu 고엔트로피 합금의 나노 상분리를 보여 주는 3D 원자 탐침 재구성 영상(보조 영상, CC BY-NC). Materials & Design 259, 114790 (2025)','Sample preparation':'시료 준비','3D atom probe':'3D 원자 탐침(atom probe)','Atomic-resolution STEM imaging':'원자 분해능 STEM 이미징',
 'Oxide single crystals grown directly on silicon chips':'실리콘 칩 위에 직접 키운 산화물 단결정',
 'Published in Materials Today: BEOL-compatible monolithic integration of property-tunable complex oxide single crystals on Si.':'Materials Today 게재: BEOL 공정과 호환되는, 물성 조절이 가능한 복합 산화물 단결정의 Si 위 모놀리식 집적.',
 'How nickel nanoparticles exsolve from SrTiO₃':'SrTiO₃에서 니켈 나노입자가 용출되는 과정',
@@ -232,7 +232,7 @@ const KO={
 // news page
 'News and notices':'소식과 공지',
 'Open positions, the lab in the media, and the latest papers, covers, patents, awards and new members.':'모집 공고, 언론 보도, 그리고 최신 논문·표지·특허·수상·새 구성원 소식입니다.',
-'We are recruiting':'함께할 사람을 찾습니다','Join M.A.T.E. Lab':'M.A.T.E. Lab에 합류하세요',
+'We are recruiting':'구성원 모집','Join M.A.T.E. Lab':'M.A.T.E. Lab에서 함께 연구해요',
 'Watch materials at work, atom by atom. We are looking for people who want to study energy and electronic materials with in-situ and operando transmission electron microscopy.':'작동하는 소재를 원자 단위로 관찰합니다. in-situ·오페란도 투과전자현미경으로 에너지·전자 소재를 연구하고 싶은 분을 찾고 있습니다.',
 'Graduate students':'대학원생','M.S. and Ph.D. programs through the University of Science and Technology (UST) at KIST.':'과학기술연합대학원대학교(UST) KIST 스쿨의 석사·박사 과정.',
 'Postdoctoral researchers':'박사후연구원','Ph.D. in materials science, physics or chemistry; TEM experience is a plus.':'재료공학·물리학·화학 박사. TEM 경험이 있으면 우대합니다.',
