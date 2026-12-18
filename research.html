@@ -74,7 +74,7 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 .plk{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .plk a{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--blue)}
 .plk a:hover{border-color:var(--blue);text-decoration:none}
-#out{max-height:1100px;overflow:auto;padding-right:6px}#pat{max-height:760px;overflow:auto;padding-right:6px}
+#out{max-height:1100px;overflow:auto;padding-right:6px;overscroll-behavior:contain}.outh{margin-top:10px;font-size:14px;color:var(--mut);text-align:center}#pat{max-height:760px;overflow:auto;padding-right:6px}
 .det{margin-top:12px;padding:18px 20px;background:var(--soft);border-radius:18px;font-size:15px}
 .det .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .det .acts a,.det .acts button{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--card);color:var(--ink);font-size:14px}
@@ -109,7 +109,7 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 @media(max-width:860px){.cov{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 @media(max-width:480px){.cov{grid-template-columns:minmax(0,1fr)}.cov .im{max-width:300px;margin:0 auto;width:100%}}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=44">
+<link rel="stylesheet" href="assets/site.css?v=47">
 </head>
 <body>
 <header id="site-h"></header>
@@ -160,6 +160,7 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 <div class="chips" id="chips"></div>
 <div class="count" id="cnt">Loading publications…</div>
 <div id="out"></div>
+<div class="outh" id="outh"></div>
 </div>
 </div></section>
 <section class="band" id="patents"><div class="wrap">
@@ -179,12 +180,14 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 </div></section>
 <footer id="site-f"></footer>
 <div class="toast" id="toast" role="status"></div>
-<script src="assets/site.js?v=44"></script>
-<script src="data/site-data.js?v=7"></script>
+<script src="assets/site.js?v=47"></script>
+<script src="data/site-data.js?v=9"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fitOut=n=>{const o=$('#out'),it=o.querySelectorAll('.list>div'),sc=o.scrollTop;o.style.maxHeight='none';
+if(it.length>5){o.style.maxHeight=(it[4].getBoundingClientRect().bottom-o.getBoundingClientRect().top+2)+'px';$('#outh').textContent='Scroll down in the list to see '+(n-5)+' more';o.scrollTop=sc}else $('#outh').textContent=''};
 const TOP=['Fuel Cells & Electrolysis', 'Magnetism & Spin Textures', 'Ferroelectrics & Oxide Heterostructures', 'High-Entropy Alloys', 'Metallic Glasses', 'Hydrogen', 'Atmospheric Particle Analysis', 'EM Methods', 'Other'];
 const COL=['#c1121f','#7b2cbf','#0b4f8a','#2a9d8f','#6d597a','#0096c7','#e07a00','#3a86ff','#bc4749','#555c6b','#adb5bd'];
 const HL=[
@@ -211,7 +214,7 @@ async function loadPubs(){let L=[];
 try{const r={results:window.OA||[]};
 const inc=new Set(INL.inc),nw=new Set(INL.new);
 L=r.results.filter(w=>inc.has(w.id.split('/').pop())).map(w=>{const b=w.biblio||{},id=w.id.split('/').pop();let pi=null;
-const au=w.authorships.map((a,k)=>{const n=(a.author&&a.author.display_name)||a.raw_author_name||'?';if(((a.author&&a.author.id)||'').endsWith('A5047225732'))pi=[k,a.is_corresponding];return n+(a.is_corresponding?'*':'')});
+const au=w.authorships.map((a,k)=>{const n=(a.author&&a.author.display_name)||a.raw_author_name||'?';if(/A5047225732|A5124664860|A5161220180$/.test((a.author&&a.author.id)||''))pi=[k,a.is_corresponding];return n+(a.is_corresponding?'*':'')});
 const ab=inv(w.abstract_inverted_index);return {y:YR[(w.doi||'').replace('https://doi.org/','').toLowerCase()]||w.publication_year,t:w.title.replace(/\s+/g,' '),a:au.join('; '),j:(w.primary_location&&w.primary_location.source&&w.primary_location.source.display_name)||'',v:b.volume||'',i:b.issue||'',p:(b.first_page||'')+(b.last_page&&b.last_page!=b.first_page?'-'+b.last_page:''),doi:(w.doi||'').replace('https://doi.org/',''),role:pi&&pi[1]?'Corresponding':(pi&&pi[0]==0?'First author':'Co-author'),c:w.cited_by_count,ab:ab.length>700?ab.slice(0,700)+'…':ab,oa:(w.open_access&&w.open_access.is_oa&&w.open_access.oa_url)||'',new:nw.has(id),_s:w.title+' '+ab}})}catch(e){$('#cnt').textContent='Live data could not load; showing the saved list.'}
 L=L.concat(INL.extra.map(x=>Object.assign({ab:'',oa:'',new:false,_s:x.t},x)));
 const OPX=['10.1039/d0ee01680b','10.1039/d4ta02923b','10.1039/d3ta05534e','10.1039/d4ee00896k','10.1021/acsnano.5c04851','10.1002/advs.202516807'];
@@ -243,15 +246,15 @@ $('#cnt').textContent=`${L.length} of ${P.length} publications`;
 const ch=[...[...st.tp].map(x=>['tp',x]),...[...st.tc].map(x=>['tc',x]),...[...st.rl].map(x=>['rl',x])];
 if(st.q)ch.unshift(['q','“'+st.q+'”']);if(st.nw)ch.push(['nw','New only']);
 $('#chips').innerHTML=ch.map(([k,v])=>`<button class="chip" data-x="${k}" data-v="${esc(v)}">${esc(v)} ✕</button>`).join('')+(ch.length?'<button class="chip" data-x="all">Clear all</button>':'');
-if(st.v=='list'){$('#out').innerHTML='<div class="list">'+L.slice(0,st.n).map(([p,i])=>item(p,i)).join('')+'</div>'+(L.length>st.n?`<button class="more" id="more">Show more (${L.length-st.n} left)</button>`:'')}
-else{const by={};L.forEach(([p])=>{(by[p.y]??={});const t=p.tp[0]||'Other';by[p.y][t]=(by[p.y][t]||0)+1});
+if(st.v=='list'){$('#out').innerHTML='<div class="list">'+L.slice(0,st.n).map(([p,i])=>item(p,i)).join('')+'</div>'+(L.length>st.n?`<button class="more" id="more">Show more (${L.length-st.n} left)</button>`:'');fitOut(L.length)}
+else{$('#out').style.maxHeight='1100px';$('#outh').textContent='';const by={};L.forEach(([p])=>{(by[p.y]??={});const t=p.tp[0]||'Other';by[p.y][t]=(by[p.y][t]||0)+1});
 const ys=Object.keys(by).sort((a,b)=>b-a),mx=Math.max(1,...ys.map(y=>Object.values(by[y]).reduce((s,n)=>s+n,0)));
 $('#out').innerHTML='<div class="lg">'+TOP.map((t,k)=>`<span><i style="background:${COL[k]}"></i>${esc(t)}</span>`).join('')+'</div><div class="tl">'+ys.map(y=>{const tot=Object.values(by[y]).reduce((s,n)=>s+n,0);return `<div><button data-y="${y}">${y}</button><div class="b" style="width:${tot/mx*100}%">${Object.entries(by[y]).map(([t,n])=>`<span title="${esc(t)}: ${n}" style="width:${n/tot*100}%;background:${COL[TOP.indexOf(t)]||'#999'}"></span>`).join('')}</div><span class="note">${tot}</span></div>`}).join('')+'</div><p class="note">Coloured by each paper’s main topic. Select a year to list its papers.</p>'}
 document.querySelectorAll('.topics button').forEach(b=>b.classList.toggle('sel',st.tp.has(b.dataset.t)));
 document.querySelectorAll('#ftc input').forEach(b=>b.checked=st.tc.has(b.value));
 document.querySelectorAll('#frl input').forEach(b=>b.checked=st.rl.has(b.value));
 }
-const go=()=>{st.n=25;st.open=-1;render()};
+const go=()=>{st.n=25;st.open=-1;$('#out').scrollTop=0;render()};
 loadPubs().then(d=>{P=d;
 const ys=[...new Set(P.map(p=>p.y))].sort((a,b)=>a-b);
 $('#y0').innerHTML=ys.map(y=>`<option>${y}</option>`).join('');$('#y1').innerHTML=ys.map(y=>`<option ${y==ys.at(-1)?'selected':''}>${y}</option>`).join('');

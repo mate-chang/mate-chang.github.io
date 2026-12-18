@@ -117,5 +117,33 @@
   "title": "Cover of Journal of Applied Physics, volume 110, number 5",
   "body": "In-situ imaging of ferroelectric domain growth by combined scanning probe and STEM.",
   "link": "research.html#covers"
+ },
+ {
+  "date": "2026-12",
+  "kind": "Paper",
+  "title": "Oxide single crystals grown directly on silicon chips",
+  "body": "Published in Materials Today: BEOL-compatible monolithic integration of property-tunable complex oxide single crystals on Si.",
+  "link": "https://doi.org/10.1016/j.mattod.2026.103567"
+ },
+ {
+  "date": "2026-08",
+  "kind": "Paper",
+  "title": "How nickel nanoparticles exsolve from SrTiO₃",
+  "body": "Published in Solid State Ionics: linking dopant solubility, defects and microstructure to the stability of exsolved Ni catalysts.",
+  "link": "https://doi.org/10.1016/j.ssi.2026.117228"
+ },
+ {
+  "date": "2026-05",
+  "kind": "Paper",
+  "title": "Nanoimprinting changes how Zr-based metallic glass oxidizes",
+  "body": "Published in Applied Surface Science: nanoimprint-induced structural heterogeneity and the oxidation behavior of Zr-based metallic glass.",
+  "link": "https://doi.org/10.1016/j.apsusc.2026.166147"
+ },
+ {
+  "date": "2026-11",
+  "kind": "Paper",
+  "title": "Stopping dendritic internal oxidation in nanoimprinted metallic glass",
+  "body": "Accepted in Materials Today Communications (2027 issue): suppressing dendritic internal oxidation in nanoimprinted Zr-based metallic glass.",
+  "link": "https://doi.org/10.1016/j.mtcomm.2026.116820"
  }
 ]

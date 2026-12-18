@@ -16,6 +16,8 @@ Prints  OpenAlex works by the P.I. that are neither shown nor excluded -> review
 import json, os, sys, urllib.request
 
 AUTHOR = "A5047225732"  # Hye Jung Chang, ORCID 0000-0002-1067-4717
+# OpenAlex sometimes files her new papers under a split author profile; list those IDs too.
+AUTHORS = [AUTHOR, "A5124664860", "A5161220180"]
 FIELDS = "id,doi,title,publication_year,primary_location,biblio,cited_by_count,open_access,authorships,abstract_inverted_index"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 p = lambda *a: os.path.join(ROOT, *a)
@@ -24,7 +26,7 @@ p = lambda *a: os.path.join(ROOT, *a)
 def fetch_all():
     out, cursor = [], "*"
     while cursor:
-        url = (f"https://api.openalex.org/works?filter=author.id:{AUTHOR}"
+        url = (f"https://api.openalex.org/works?filter=author.id:{'|'.join(AUTHORS)}"
                f"&per_page=200&cursor={cursor}&select={FIELDS}")
         with urllib.request.urlopen(url, timeout=60) as r:
             j = json.load(r)
