@@ -109,7 +109,7 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 @media(max-width:860px){.cov{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 @media(max-width:480px){.cov{grid-template-columns:minmax(0,1fr)}.cov .im{max-width:300px;margin:0 auto;width:100%}}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=54">
+<link rel="stylesheet" href="assets/site.css?v=55">
 </head>
 <body>
 <header id="site-h"></header>
@@ -180,7 +180,7 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 </div></section>
 <footer id="site-f"></footer>
 <div class="toast" id="toast" role="status"></div>
-<script src="assets/site.js?v=54"></script>
+<script src="assets/site.js?v=55"></script>
 <script src="data/site-data.js?v=9"></script>
 <script>
 {
@@ -188,7 +188,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fitOut=n=>{const o=$('#out'),it=o.querySelectorAll('.list>div'),sc=o.scrollTop;o.style.maxHeight='none';
 if(it.length>5){o.style.maxHeight=(it[4].getBoundingClientRect().bottom-o.getBoundingClientRect().top+2)+'px';$('#outh').textContent='Scroll down in the list to see '+(n-5)+' more';o.scrollTop=sc}else $('#outh').textContent=''};
-const TOP=['Fuel Cells & Electrolysis', 'Magnetism & Spin Textures', 'Ferroelectrics & Oxide Heterostructures', 'High-Entropy Alloys', 'Metallic Glasses', 'Hydrogen', 'Atmospheric Particle Analysis', 'EM Methods', 'Other'];
+const TOP=['Fuel Cells & Electrolysis', 'Magnetism & Spin Textures', 'Ferroelectrics & Oxide Heterostructures', 'High-Entropy Alloys', 'Metallic Glasses', 'Atmospheric Particle Analysis', 'EM Methods', 'Other'];
 const COL=['#c1121f','#7b2cbf','#0b4f8a','#2a9d8f','#6d597a','#0096c7','#e07a00','#3a86ff','#bc4749','#555c6b','#adb5bd'];
 const HL=[
 ['10.1039/d4ee00896k','Seeing how electrolysis cells wear out at high temperature','Direct nanoscale imaging of interfacial degradation in solid oxide electrolysis cells under operating conditions.'],
@@ -204,7 +204,7 @@ const LP=[
 ['Atomic-resolution STEM of oxides',['10.1021/nn1011539','10.1002/adma.201004641','10.1039/c7ra06353a','10.1016/j.micron.2019.102755','10.1038/s41524-025-01865-2']]];
 let P=[],st={q:'',tp:new Set(),tc:new Set(),rl:new Set(),y0:0,y1:9999,nw:false,v:'list',sort:'y',n:25,open:-1};
 const INL=window.INL;const PAT=window.PAT;
-const MERGE={'Energy Storage & Thermoelectrics':'Other','Graphene & 2D Nanomaterials':'Other'}; /* shown under Other */
+const MERGE={'Energy Storage & Thermoelectrics':'Other','Graphene & 2D Nanomaterials':'Other','Hydrogen':'Other'}; /* shown under Other */
 const TPR=[['Fuel Cells & Electrolysis',/solid oxide|soec|sofc|electroly[sz]|fuel cell|ceria|electrocatal|co ?2 electrolysis|coelectrolysis|nanocatalyst|space charge|exsolution|proton[- ]conduct/],['Magnetism & Spin Textures',/magnet|skyrmion|exchange bias|fege|nd2fe14b|cr2te3|helimagnetic/],['Ferroelectrics & Oxide Heterostructures',/ferroelectric|polariz|bifeo|laalo|srtio|2deg|hfo|hafnia|perovskite|lao\/sto|zno|octahedral|domain wall|resistive switching|resistance switching|dielectric|nanosheet|vo2|complex oxide|indium tin oxide/],['High-Entropy Alloys',/high[- ]entropy|multi-principal|complex concentrated|medium.entropy/],['Metallic Glasses',/metallic glass|amorphous|glass[- ]forming|glassy|be22\.5|quasicrystal|icosahedral|aperiodic|al-cu-fe|liquid phase separat/],['Hydrogen',/hydrogen|hydride|dehydrogen/],['Energy Storage & Thermoelectrics',/battery|lithium|sodium|thermoelectric|supercapac|bi2te3|telluride/],['Graphene & 2D Nanomaterials',/graphene|graphite|tio ?2|nanotube|upconversion/],['Atmospheric Particle Analysis',/atmospheric (pb|lead|particle|pollut|aerosol|dust|environment)|\bdust\b|particulate|brake|pollution|chromate|filter|aerosol|fine particle/]];
 /* EM Methods: only papers whose TITLE is about a microscopy technique (in-situ/operando, DPC/Lorentz, ML, e-beam patterning, FIB/SEM, atomic STEM imaging). Papers that only use TEM as a tool are not tagged. */
 const EMRE=/operando|in[- ]situ (tem|stem|heating|straining|biasing|transmission|electron|observation|stud|scanning|experiment|microscop|analys|imaging|characteri)|real[- ]time (observ|imaging|tem)|electron[- ]beam|differential phase contrast|column shape|neural network|machine learning|deep learning|sample preparation|specimen preparation|dark-field|thinking microscope|z-contrast|atomically resolved|atomic-resolution|atomic resolution|light atoms|calibration|sculpt|aberration|focused ion beam|\bfib\b|\bsem\b|scanning electron microscop|sem-eds|\beds\b|holograph|tomograph|4d-stem|ptychograph|lorentz|automated/;
@@ -222,7 +222,7 @@ L=L.concat(INL.extra.map(x=>Object.assign({ab:'',oa:'',new:false,_s:x.t},x)));
 /* Ferroelectrics & Oxide Heterostructures = oxides for electronics only; Hydrogen = hydrogen storage/embrittlement. Fuel cell and electrolysis papers never get either; add a DOI here to drop a wrong topic by hand. */
 const TPX={'10.1002/marc.201200614':['Ferroelectrics & Oxide Heterostructures'],'10.1016/j.ssi.2026.117228':['Ferroelectrics & Oxide Heterostructures']};
 const OPX=['10.1039/d0ee01680b','10.1039/d4ta02923b','10.1039/d3ta05534e','10.1039/d4ee00896k','10.1021/acsnano.5c04851','10.1002/advs.202516807'];
- L.forEach(p=>{p.tp=tag(p._s,TPR);if(EMRE.test((p.t||'').toLowerCase()))p.tp.push('EM Methods');if(OPX.includes((p.doi||'').toLowerCase()))['Fuel Cells & Electrolysis'].forEach(t=>p.tp.includes(t)||p.tp.push(t));if(p.tp.includes('Fuel Cells & Electrolysis'))p.tp=p.tp.filter(t=>t!='Ferroelectrics & Oxide Heterostructures'&&t!='Hydrogen');(TPX[(p.doi||'').toLowerCase()]||[]).forEach(t=>p.tp=p.tp.filter(x=>x!=t));p.tp=[...new Set(p.tp.map(t=>MERGE[t]||t))];if(!p.tp.length)p.tp=['Other'];p.tc=tag(p._s,TCR);delete p._s});
+ L.forEach(p=>{p.tp=tag(p._s,TPR);if(EMRE.test((p.t||'').toLowerCase()))p.tp.push('EM Methods');if(OPX.includes((p.doi||'').toLowerCase()))['Fuel Cells & Electrolysis'].forEach(t=>p.tp.includes(t)||p.tp.push(t));if(p.tp.includes('Fuel Cells & Electrolysis'))p.tp=p.tp.filter(t=>t!='Ferroelectrics & Oxide Heterostructures'&&t!='Hydrogen');(TPX[(p.doi||'').toLowerCase()]||[]).forEach(t=>p.tp=p.tp.filter(x=>x!=t));p.tp=[...new Set(p.tp.map(t=>MERGE[t]||t))];if(p.tp.length>1)p.tp=p.tp.filter(t=>t!='Other');if(!p.tp.length)p.tp=['Other'];p.tc=tag(p._s,TCR);delete p._s});
 return L.sort((a,b)=>b.y-a.y)}
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)};
 /* lattice picture */
