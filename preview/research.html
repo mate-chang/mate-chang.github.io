@@ -109,7 +109,7 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 @media(max-width:860px){.cov{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 @media(max-width:480px){.cov{grid-template-columns:minmax(0,1fr)}.cov .im{max-width:300px;margin:0 auto;width:100%}}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=56">
+<link rel="stylesheet" href="assets/site.css?v=57">
 </head>
 <body>
 <header id="site-h"></header>
@@ -132,7 +132,7 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 </div></section>
 <section class="band" id="highlights"><div class="wrap">
 <div class="row"><div><h2>Research highlights</h2><div class="note">Original figures and movies from our papers. Hover to pause.<br><small>Selected from papers published in the last five years.</small></div></div>
-<div class="arrows"><button id="hp" aria-label="Previous">&#8592;</button> <button id="hpz" type="button"></button> <button id="hn" aria-label="Next">&#8594;</button></div></div>
+<div class="arrows"><button id="hpz" type="button"></button></div></div>
 <div class="hl" id="hl"></div>
 </div></section>
 <section class="band" id="covers" style="padding-top:0"><div class="wrap">
@@ -180,7 +180,7 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 </div></section>
 <footer id="site-f"></footer>
 <div class="toast" id="toast" role="status"></div>
-<script src="assets/site.js?v=56"></script>
+<script src="assets/site.js?v=57"></script>
 <script src="data/site-data.js?v=9"></script>
 <script>
 {
@@ -317,7 +317,7 @@ $('#frl').addEventListener('change',e=>{e.target.checked?st.rl.add(e.target.valu
 $('#fnew').addEventListener('change',e=>{st.nw=e.target.checked;go()});
 $('#y0').addEventListener('change',e=>{st.y0=+e.target.value;go()});$('#y1').addEventListener('change',e=>{st.y1=+e.target.value;go()});
 $('#sort').addEventListener('change',e=>{st.sort=e.target.value;go()});
-$('#hl').addEventListener('keydown',e=>{if(e.key=='ArrowRight')$('#hn').click();if(e.key=='ArrowLeft')$('#hp').click()});
+$('#hl').addEventListener('keydown',e=>{const d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(d){const h=$('#hl');h.scrollBy({left:d*h.clientWidth*.8,behavior:'smooth'})}});
 }
 </script>
 </body>
