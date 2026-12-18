@@ -54,6 +54,23 @@ const KO={
 'Write to Dr. Hye Jung Chang':'장혜정에게 문의하기','Contact Dr. Hye Jung Chang':'장혜정에게 문의하기',
 'Current students: start with the':'재학생은 먼저','reading paths':'추천 읽기 순서부터 보세요',
 
+// home (new layout)
+'Latest highlight':'최신 연구 하이라이트','More highlights →':'하이라이트 더 보기 →',
+'Advanced Science · 2026 · Journal cover':'Advanced Science · 2026 · 저널 표지',
+'When the air supply to a solid oxide fuel cell is cut, even briefly, the air electrode can fail catastrophically. We traced the mechanism down to the nanoscale with electron microscopy and showed how to mitigate it.':'고체산화물 연료전지에 공기 공급이 잠깐만 끊겨도 공기극이 급격히 망가질 수 있습니다. 전자현미경으로 그 메커니즘을 나노 스케일까지 추적하고, 이를 줄이는 방법을 제시했습니다.',
+'SEM and EDS maps of a degraded solid oxide fuel cell air electrode':'열화된 고체산화물 연료전지 공기극의 SEM·EDS 지도',
+'Lab at a glance':'숫자로 보는 연구실','granted patents (8 KR, 3 US)':'등록 특허 (국내 8, 미국 3)',
+'Latest news':'최신 소식','All news →':'전체 소식 보기 →',
+'We welcome people who want to see materials at work, atom by atom, with in-situ and operando TEM.':'in-situ·오페란도 TEM으로 작동하는 소재를 원자 단위로 들여다보고 싶은 분을 환영합니다.',
+'Graduate students':'대학원생','· M.S. and Ph.D. through UST at KIST':'· UST KIST 스쿨 석사·박사 과정',
+'Postdoctoral researchers':'박사후연구원','· Ph.D. in materials science, physics or chemistry':'· 재료공학·물리학·화학 박사',
+'Research interns':'연구 인턴','· hands-on electron microscopy':'· 전자현미경 실습 경험',
+'See open positions':'모집 공고 보기',
+'Address':'주소','L3424, Korea Institute of Science and Technology (KIST)':'한국과학기술연구원(KIST) L3424',
+'5 Hwarang-ro 14-gil, Seongbuk-gu, Seoul 02792':'서울특별시 성북구 화랑로14길 5 (02792)',
+'Open in Google Maps ↗':'구글 지도 ↗','Naver Map ↗':'네이버 지도 ↗','·':'·',
+'P.I. Dr. Hye Jung Chang':'책임연구원 장혜정','Student representative':'학생 대표',
+
 // news items (shared by home and news)
 'US patent granted: filter-sample holder for repeated SEM-EDS analysis':'미국 특허 등록: 반복 SEM-EDS 분석용 필터 시료 홀더',
 'US 12,699,060. A dedicated holder that lets the same particulate-matter filter be analysed again and again.':'US 12,699,060. 같은 미세먼지 필터를 여러 번 반복해서 분석할 수 있게 해 주는 전용 홀더입니다.',

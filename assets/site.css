@@ -67,6 +67,6 @@ img{max-width:100%}
 @media(max-width:1320px){.sh nav a{font-size:18px;padding:10px 12px}.sh .logo span{max-width:330px}}
 @media(max-width:560px){.sh .wrap{min-height:80px}.sh .logo img{height:64px}.sh nav{top:80px}html{scroll-padding-top:96px}}
 
-.sh .lg{font-weight:600;min-width:64px}
+.sh .lg{font-weight:600;min-width:64px;white-space:nowrap}
 html.ko body{font-family:Inter,'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;word-break:keep-all}
 html.ko-wait body{opacity:0;animation:kofade 0s 1.5s forwards}@keyframes kofade{to{opacity:1}}
