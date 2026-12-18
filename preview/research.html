@@ -109,7 +109,7 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 @media(max-width:860px){.cov{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 @media(max-width:480px){.cov{grid-template-columns:minmax(0,1fr)}.cov .im{max-width:300px;margin:0 auto;width:100%}}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=52">
+<link rel="stylesheet" href="assets/site.css?v=53">
 </head>
 <body>
 <header id="site-h"></header>
@@ -180,7 +180,7 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 </div></section>
 <footer id="site-f"></footer>
 <div class="toast" id="toast" role="status"></div>
-<script src="assets/site.js?v=52"></script>
+<script src="assets/site.js?v=53"></script>
 <script src="data/site-data.js?v=9"></script>
 <script>
 {
@@ -219,10 +219,10 @@ L=r.results.filter(w=>inc.has(w.id.split('/').pop())).map(w=>{const b=w.biblio||
 const au=w.authorships.map((a,k)=>{const n=(a.author&&a.author.display_name)||a.raw_author_name||'?';if(/A5047225732|A5124664860|A5161220180$/.test((a.author&&a.author.id)||''))pi=[k,a.is_corresponding];return n+(a.is_corresponding?'*':'')});
 const ab=inv(w.abstract_inverted_index);return {y:YR[(w.doi||'').replace('https://doi.org/','').toLowerCase()]||w.publication_year,t:w.title.replace(/\s+/g,' '),a:au.join('; '),j:(w.primary_location&&w.primary_location.source&&w.primary_location.source.display_name)||'',v:b.volume||'',i:b.issue||'',p:(b.first_page||'')+(b.last_page&&b.last_page!=b.first_page?'-'+b.last_page:''),doi:(w.doi||'').replace('https://doi.org/',''),role:pi&&pi[1]?'Corresponding':(pi&&pi[0]==0?'First author':'Co-author'),c:w.cited_by_count,ab:ab.length>700?ab.slice(0,700)+'…':ab,oa:(w.open_access&&w.open_access.is_oa&&w.open_access.oa_url)||'',new:nw.has(id),_s:w.title+' '+ab}})}catch(e){$('#cnt').textContent='Live data could not load; showing the saved list.'}
 L=L.concat(INL.extra.map(x=>Object.assign({ab:'',oa:'',new:false,_s:x.t},x)));
-/* Ferroelectrics & Oxide Heterostructures = oxides for electronics only. Energy oxides (fuel cells, electrolysis) never get it; add a DOI here to drop a wrong topic by hand. */
+/* Ferroelectrics & Oxide Heterostructures = oxides for electronics only; Hydrogen = hydrogen storage/embrittlement. Fuel cell and electrolysis papers never get either; add a DOI here to drop a wrong topic by hand. */
 const TPX={'10.1002/marc.201200614':['Ferroelectrics & Oxide Heterostructures'],'10.1016/j.ssi.2026.117228':['Ferroelectrics & Oxide Heterostructures']};
 const OPX=['10.1039/d0ee01680b','10.1039/d4ta02923b','10.1039/d3ta05534e','10.1039/d4ee00896k','10.1021/acsnano.5c04851','10.1002/advs.202516807'];
- L.forEach(p=>{p.tp=tag(p._s,TPR);if(EMRE.test((p.t||'').toLowerCase()))p.tp.push('EM Methods');if(OPX.includes((p.doi||'').toLowerCase()))['Fuel Cells & Electrolysis'].forEach(t=>p.tp.includes(t)||p.tp.push(t));if(p.tp.includes('Fuel Cells & Electrolysis'))p.tp=p.tp.filter(t=>t!='Ferroelectrics & Oxide Heterostructures');(TPX[(p.doi||'').toLowerCase()]||[]).forEach(t=>p.tp=p.tp.filter(x=>x!=t));p.tp=[...new Set(p.tp.map(t=>MERGE[t]||t))];if(!p.tp.length)p.tp=['Other'];p.tc=tag(p._s,TCR);delete p._s});
+ L.forEach(p=>{p.tp=tag(p._s,TPR);if(EMRE.test((p.t||'').toLowerCase()))p.tp.push('EM Methods');if(OPX.includes((p.doi||'').toLowerCase()))['Fuel Cells & Electrolysis'].forEach(t=>p.tp.includes(t)||p.tp.push(t));if(p.tp.includes('Fuel Cells & Electrolysis'))p.tp=p.tp.filter(t=>t!='Ferroelectrics & Oxide Heterostructures'&&t!='Hydrogen');(TPX[(p.doi||'').toLowerCase()]||[]).forEach(t=>p.tp=p.tp.filter(x=>x!=t));p.tp=[...new Set(p.tp.map(t=>MERGE[t]||t))];if(!p.tp.length)p.tp=['Other'];p.tc=tag(p._s,TCR);delete p._s});
 return L.sort((a,b)=>b.y-a.y)}
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)};
 /* lattice picture */
