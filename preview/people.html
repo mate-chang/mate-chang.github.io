@@ -8,7 +8,7 @@
 <meta name="description" content="The people of M.A.T.E. Lab at KIST: the principal investigator Hye Jung Chang, current members and alumni.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=33">
+<link rel="stylesheet" href="assets/site.css?v=34">
 <style>
 .prof{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .prof .ph{border-radius:28px;overflow:hidden;background:var(--soft);aspect-ratio:4/5}
@@ -97,16 +97,20 @@
 <div class="at"><table><thead><tr><th>Name</th><th>Degree</th><th>Year</th><th>Research topic</th><th>Current position</th></tr></thead><tbody id="alu"></tbody></table></div>
 </div></section>
 <footer id="site-f"></footer>
-<script src="assets/site.js?v=33"></script>
+<script src="assets/site.js?v=34"></script>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const li=([y,b,s])=>`<li><div class="y">${esc(y)}</div><div><b>${esc(b)}</b>${s?`<span>${esc(s)}</span>`:''}</div></li>`;
 const EXP=[
+['2023','Visiting Researcher, Ludwig-Maximilians-Universität München, Germany',''],
 ['2018 – present','Principal Researcher, Center for Hydrogen Energy Materials, KIST','TEM analysis of structural, electronic, magnetic and energy materials'],
 ['2012 – present','Associate Professor, Division of Nano Convergence, University of Science and Technology (UST)','Teaches microstructural analysis by transmission electron microscopy'],
 ['2010 – 2018','Senior Researcher, Center for Advanced Analysis, KIST','Nanostructure analysis of structural, electronic and magnetic materials'],
-['2008 – 2010','Postdoctoral Research Associate, Materials Science and Technology Division, Oak Ridge National Laboratory, USA','In-situ STM/STEM studies of ferroelectrics; atomic and electronic structure of multiferroic BiFeO₃ films']];
+['2008 – 2010','Postdoctoral Research Associate, Materials Science and Technology Division, Oak Ridge National Laboratory, USA','In-situ STM/STEM studies of ferroelectrics; atomic and electronic structure of multiferroic BiFeO₃ films'],
+['2008.03 – 2008.08','Postdoctoral Researcher, Yonsei University, Republic of Korea','TEM analysis of metallic glasses and Mg–Zn–Y alloys'],
+['2007.03 – 2007.05','Visiting Student, University of Virginia, USA','VEELS analysis of elastic properties of amorphous materials'],
+['2005.01 – 2005.02','Visiting Student, National Institute for Materials Science (NIMS), Japan','Atom probe and nanoscale structural analysis of quasicrystalline and amorphous alloys']];
 const EDU=[['2008','Ph.D., Materials Science and Engineering','Yonsei University, Seoul'],['2004','M.S., Materials Science and Engineering','Yonsei University, Seoul'],['2002','B.S., Materials Science and Engineering','Yonsei University, Seoul']];
 
 document.getElementById('exp').innerHTML=EXP.map(li).join('');
