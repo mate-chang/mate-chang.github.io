@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light";if(localStorage.getItem("lang")==="ko")document.documentElement.classList.add("ko-wait")}catch(e){document.documentElement.dataset.theme="light"}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People | M.A.T.E. Lab</title>
+<meta name="description" content="The people of M.A.T.E. Lab at KIST: the principal investigator Dr. Hye Jung Chang, current members and alumni.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=13">
+<style>
+.prof{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.prof .ph{border-radius:28px;overflow:hidden;background:var(--soft);aspect-ratio:4/5}
+.prof .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ct{margin-top:16px;font-size:15px;display:grid;gap:6px}
+.ct span{color:var(--mut);display:inline-block;width:72px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border:1px solid var(--blue);border-radius:999px;font-size:15px;font-weight:500}
+.links a:hover{text-decoration:none;background:var(--blue);color:#fff}
+.cols>div{background:var(--card);border-radius:28px;padding:clamp(24px,3vw,40px)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(24px,4vw,56px)}
+.tl{list-style:none;padding:0;margin:14px 0 0}
+.tl li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.tl .y{color:var(--mut);font-weight:600;font-size:14px}
+.tl b{display:block}.tl span{display:block;font-size:14px;color:var(--mut)}
+@media(max-width:760px){.prof{grid-template-columns:minmax(0,1fr)}.prof .ph{max-width:280px}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.pt{padding-bottom:8px}
+@media(min-width:761px){.prof{grid-template-columns:minmax(0,280px) minmax(0,1fr)}}
+.cols{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))!important}
+.aw{background:var(--card);border-radius:28px;padding:clamp(24px,3vw,40px);margin-top:clamp(24px,4vw,40px)}
+.aw .tl li.x{display:none}.aw.all .tl li.x{display:grid}
+.sm{margin-top:14px;min-height:40px;padding:0 18px;border-radius:999px;border:0;background:var(--soft);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.mem{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.mem{grid-template-columns:minmax(0,1fr)}}
+.mc{background:var(--card);border:1px solid color-mix(in srgb,var(--line) 55%,transparent);border-radius:var(--r);box-shadow:var(--shadow);padding:28px 22px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;transition:transform .25s,box-shadow .25s}
+.mc:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.mc .pf{width:min(240px,100%);aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--soft);box-shadow:0 0 0 5px var(--soft)}
+.mc .pf img{width:100%;height:100%;object-fit:cover;display:block}
+.mc h3{font-size:18px;margin-top:16px}
+.mc .role{font-size:14px;color:var(--mut);margin-top:4px}
+.mc .ri{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+.mc .ri span{font-size:12px;background:var(--soft);border-radius:999px;padding:3px 10px}
+.mc .ml{font-size:14px;font-weight:500;margin-top:12px}
+.mc button{margin-top:14px;min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.mc button:hover{border-color:var(--blue);color:var(--blue)}
+.mc ul{list-style:none;padding:12px 0 0;margin:12px 0 0;border-top:1px solid var(--line);font-size:14px;color:var(--mut);text-align:center;width:100%}
+.mc ul li{margin:4px 0}
+.mc ul[hidden]{display:none}
+.empty{padding:28px;background:var(--soft);border-radius:var(--r);color:var(--mut);text-align:center}
+.sec{margin-bottom:28px}
+.at{background:var(--card);border:1px solid color-mix(in srgb,var(--line) 55%,transparent);border-radius:var(--r);overflow-x:auto}
+.at table{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+.at th{text-align:left;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);padding:18px 20px;border-bottom:1px solid var(--line)}
+.at td{padding:18px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+.at tr:last-child td{border-bottom:0}
+.at td:first-child{font-weight:600}
+.at td.e{color:var(--mut);text-align:center}
+</style>
+</head>
+<body>
+<header id="site-h"></header>
+<section class="pt"><div class="wrap"><h1>People</h1><p>The principal investigator, current members and alumni of M.A.T.E. Lab.</p></div></section>
+<section class="band" id="pi"><div class="wrap prof">
+<div class="ph"><img data-m="pi" alt="Dr. Hye Jung Chang"></div>
+<div>
+<p class="note" style="font-size:17px;margin:0 0 8px;font-weight:600">Principal Investigator</p>
+<h2 style="font-size:clamp(30px,3.6vw,42px);margin:0">Dr. Hye Jung Chang</h2>
+<p style="font-size:18px;margin:8px 0 0">Principal Researcher, Center for Hydrogen Energy Materials, KIST<br>Associate Professor, Division of Nano Convergence, University of Science and Technology (UST)</p>
+<p class="lead">Dr. Hye Jung Chang is a materials scientist whose research centers on advanced electron microscopy to understand the structure–property relationships of complex materials. She uses operando TEM to investigate electrochemical degradation mechanisms in solid oxide cells under realistic operating conditions. Her broader work includes high-resolution analysis of magnetic skyrmions, ferroelectrics and high-entropy alloys to explore their magnetic, electric and mechanical properties at the nanoscale.</p>
+<div class="ct">
+<div><span>Email</span><a href="mailto:almacore@kist.re.kr">almacore@kist.re.kr</a></div>
+<div><span>Phone</span>+82-2-958-5365</div>
+<div><span>Office</span>L3424, KIST, 5 Hwarang-ro 14-gil, Seongbuk-gu, Seoul</div>
+</div>
+<div class="links">
+<a href="https://scholar.google.com/citations?user=RXYZ9I8AAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener">Google Scholar</a>
+<a href="https://orcid.org/0000-0002-1067-4717" target="_blank" rel="noopener">ORCID</a>
+<a href="research.html">Research Library</a>
+</div>
+</div>
+</div></section>
+
+<section class="band soft"><div class="wrap cols">
+<div><h2>Experience</h2><ul class="tl" id="exp"></ul></div>
+<div><h2>Education</h2><ul class="tl" id="edu"></ul></div>
+</div>
+</section>
+
+
+
+<section class="band" id="members"><div class="wrap">
+<h2 class="sec">Current members</h2>
+<div class="mem" id="cur"></div>
+<h2 class="sec" style="margin-top:64px" id="alumni">Alumni</h2>
+<div class="at"><table><thead><tr><th>Name</th><th>Degree</th><th>Year</th><th>Research topic</th><th>Current position</th></tr></thead><tbody id="alu"></tbody></table></div>
+</div></section>
+<footer id="site-f"></footer>
+<script src="assets/site.js?v=13"></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const li=([y,b,s])=>`<li><div class="y">${esc(y)}</div><div><b>${esc(b)}</b>${s?`<span>${esc(s)}</span>`:''}</div></li>`;
+const EXP=[
+['2018 – present','Principal Researcher, Center for Hydrogen Energy Materials, KIST','TEM analysis of structural, electronic, magnetic and energy materials'],
+['2012 – present','Associate Professor, Division of Nano Convergence, University of Science and Technology (UST)','Teaches microstructural analysis by transmission electron microscopy'],
+['2010 – 2018','Senior Researcher, Center for Advanced Analysis, KIST','Nanostructure analysis of structural, electronic and magnetic materials'],
+['2008 – 2010','Postdoctoral Research Associate, Materials Science and Technology Division, Oak Ridge National Laboratory, USA','In-situ STM/STEM studies of ferroelectrics; atomic and electronic structure of multiferroic BiFeO₃ films']];
+const EDU=[['2008','Ph.D., Materials Science and Engineering','Yonsei University, Seoul'],['2004','M.S., Materials Science and Engineering','Yonsei University, Seoul'],['2002','B.S., Materials Science and Engineering','Yonsei University, Seoul']];
+
+document.getElementById('exp').innerHTML=EXP.map(li).join('');
+document.getElementById('edu').innerHTML=EDU.map(li).join('');
+/* Members: edit this list to add or move people. photo = key in MEDIA (assets/site.js) */
+const MEM=[
+{n:'Dr. Haneul Choi',photo:'m_choi_haneul',role:'Postdoctoral Researcher',lines:['Center for Hydrogen Energy Materials, KIST','Ph.D., Materials Science and Engineering, Yonsei University'],mail:'chn@kist.re.kr',ri:['S/TEM','Operando TEM','Solid oxide cells','Thin films']},
+{n:'Jin Hyeong Choi',photo:'m_choi_jinhyeong',role:'Ph.D. Candidate',lines:['Center for Hydrogen Energy Materials, KIST','Co-advisor: Prof. WooChul Jung, Seoul National University','M.S., Materials Science and Engineering, Dongguk University'],mail:'choi17@kist.re.kr',ri:['S/TEM','Operando TEM','Solid oxide cells']},
+{n:'Khalil Mansha',photo:'m_mansha',role:'M.S. Candidate',lines:['Division of Nano Convergence, University of Science and Technology (UST)','B.S., Materials Science and Engineering, University of Engineering and Technology, Lahore, Pakistan'],mail:'kahlilmansha@kist.re.kr',ri:['S/TEM','High-entropy alloys']}];
+/* Alumni: {n:name, d:degree (M.S., Ph.D., Postdoc, Intern), y:year left, t:research topic, p:current position} */
+const ALUMNI=[];
+document.getElementById('alu').innerHTML=ALUMNI.length?ALUMNI.slice().sort((a,b)=>b.y-a.y).map(a=>`<tr><td>${esc(a.n)}</td><td>${esc(a.d)}</td><td>${esc(a.y)}</td><td>${esc(a.t)}</td><td>${esc(a.p||'-')}</td></tr>`).join(''):'<tr><td class="e" colspan="5">Alumni will be listed here.</td></tr>';
+const M=window.MEDIA;
+document.getElementById('cur').innerHTML=MEM.map((m,i)=>`<article class="mc"><div class="pf"><img src="${esc(M[m.photo]||'')}" alt="${esc(m.n)}" loading="lazy"></div><h3>${esc(m.n)}</h3><div class="role">${esc(m.role)}</div><div class="ri">${m.ri.map(r=>`<span>${esc(r)}</span>`).join('')}</div><a class="ml" href="mailto:${esc(m.mail)}">${esc(m.mail)}</a><button type="button" aria-expanded="false" aria-controls="md${i}">Details</button><ul id="md${i}" hidden>${m.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></article>`).join('');
+document.getElementById('cur').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const u=document.getElementById(b.getAttribute('aria-controls'));u.hidden=!u.hidden;b.setAttribute('aria-expanded',!u.hidden);b.textContent=u.hidden?'Details':'Close'});
+
+}
+</script>
+</body>
+</html>
