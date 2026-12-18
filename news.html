@@ -8,7 +8,7 @@
 <meta name="description" content="Open positions, press coverage, new papers, patents and awards from M.A.T.E. Lab at KIST.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=10">
+<link rel="stylesheet" href="assets/site.css?v=11">
 <style>
 .rec{border-radius:28px;padding:clamp(28px,5vw,56px);color:#fff;background:radial-gradient(120% 120% at 100% 0%,#3f8cff 0%,transparent 55%),linear-gradient(135deg,#0b3d91,#0066cc)}
 .rec .k{font-size:14px;font-weight:600;opacity:.85}
@@ -65,13 +65,13 @@
 <ul class="nl" id="nl"></ul>
 </div></section>
 <footer id="site-f"></footer>
-<script src="assets/site.js?v=10"></script>
-<script src="data/site-data.js?v=4"></script>
+<script src="assets/site.js?v=11"></script>
+<script src="data/site-data.js?v=5"></script>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P=(window.PRESS||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
-document.getElementById('press').innerHTML=P.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="o">${esc(p.outlet)} · ${esc(p.date)}</span><h3>${esc(p.title)}</h3>${p.about?`<p>${esc(p.about)}</p>`:''}<span class="go">Read the article ↗</span></a>`).join('');
+document.getElementById('press').innerHTML=P.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="o">${esc(p.outlet)} · ${esc(p.date)}</span><h3>${esc(p.title)}</h3>${p.about?`<p>${esc(p.about)}</p>`:''}<span class="go">${p.kind=='video'?'Watch the video ↗':'Read the article ↗'}</span></a>`).join('');
 const N=(window.NEWS||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
 const ORD=['Paper','Journal cover','Patent','Software','Award','New member','Conference'];
 const K=['All',...[...new Set(N.map(n=>n.kind))].sort((a,b)=>(ORD.indexOf(a)+99)%99-(ORD.indexOf(b)+99)%99)];let sel='All';

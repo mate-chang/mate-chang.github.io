@@ -187,7 +187,8 @@ const KO={
 'In the media':'언론 보도',
 'Cracking the code of performance degradation in solid oxide cells at the atomic level':'고체산화물 셀 성능 저하의 원인을 원자 수준에서 밝히다',
 'Energy & Environmental Science (2024): degradation of solid oxide electrolysis cells seen with advanced TEM.':'Energy & Environmental Science (2024): 첨단 TEM으로 본 고체산화물 수전해 셀의 열화.',
-'Read the article ↗':'기사 보기 ↗',
+'Read the article ↗':'기사 보기 ↗','Watch the video ↗':'영상 보기 ↗','KIST YouTube':'KIST 유튜브',
+'A short KIST video on focused ion beam (FIB) work: tiny portraits carved with an ion beam.':'집속이온빔(FIB)으로 아주 작은 초상을 새기는 과정을 담은 KIST 영상.',
 'The team of Dr. Hye Jung Chang used advanced TEM to reveal, at the nanometre scale, how high-temperature electrolysis cells begin to degrade.':'장혜정 연구팀이 첨단 TEM으로 고온 수전해 전지의 성능이 떨어지기 시작하는 원인을 나노 단위에서 밝혀낸 연구.',
 'Lab news':'연구실 소식','All':'전체','Journal cover':'저널 표지','Patent':'특허','Software':'소프트웨어','Award':'수상','New member':'새 구성원','Conference':'학회',
 'Filter news':'소식 종류 고르기'
