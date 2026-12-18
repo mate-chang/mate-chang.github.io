@@ -65,7 +65,7 @@ const KO={
 'Latest news':'최신 소식','All news →':'전체 소식 보기 →',
 'We welcome people who want to see materials at work, atom by atom, with in-situ and operando TEM.':'in-situ·오페란도 TEM으로 작동하는 소재를 원자 단위로 들여다보고 싶은 분을 환영합니다.',
 'Graduate students':'대학원생','· M.S. and Ph.D. through UST at KIST':'· UST KIST 스쿨 석사·박사 과정',
-'Postdoctoral researchers':'박사후연구원',
+'Postdoctoral researchers':'박사후연구원','SEM / FIB & sample preparation':'SEM / FIB · 시료 준비',
 'Oxide single crystals grown directly on silicon chips':'실리콘 칩 위에 직접 키운 산화물 단결정',
 'Published in Materials Today: BEOL-compatible monolithic integration of property-tunable complex oxide single crystals on Si.':'Materials Today 게재: BEOL 공정과 호환되는, 물성 조절이 가능한 복합 산화물 단결정의 Si 위 모놀리식 집적.',
 'How nickel nanoparticles exsolve from SrTiO₃':'SrTiO₃에서 니켈 나노입자가 용출되는 과정',
