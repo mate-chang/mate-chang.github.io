@@ -19,7 +19,7 @@ const KO={
 // home
 'M.A.T.E. Lab · Materials Analysis using Transmission Electron-microscopy · KIST':'M.A.T.E. Lab · 투과전자현미경 기반 소재 분석 연구실 · KIST',
 'Seeing materials at work, atom by atom.':'작동하는 소재를 원자 단위로 봅니다.',
-'Watching materials live, fail, and evolve, atom by atom.':'원자 하나하나까지, 소재가 작동하고 무너지고 진화하는 순간을 봅니다.',
+'Watching materials live, fail, and evolve, atom by atom.':'원자 하나부터, 소재가 작동하고/무너지고/진화하는 순간을 보다.',
 'We use advanced transmission electron microscopy to follow energy and electronic materials as they operate, degrade, and transform. With operando TEM, we watch them change in real time under high-temperature electrochemical conditions, linking atomic-scale structure to how devices perform and fail.':'첨단 투과전자현미경으로 에너지·전자 소재가 작동하고, 열화되고, 변하는 과정을 따라갑니다. 오페란도 TEM으로 고온 전기화학 조건에서 일어나는 변화를 실시간으로 관찰하고, 원자 수준의 구조를 소자의 성능과 고장으로 연결합니다.',
 'We use advanced transmission electron microscopy to uncover how the nanostructure of energy and electronic materials governs their properties. Our focus is operando TEM: watching materials change in real time under high-temperature electrochemical reactions.':'첨단 투과전자현미경(TEM)으로 에너지·전자 소재의 나노구조가 물성을 어떻게 결정하는지 밝힙니다. 특히 고온 전기화학 반응 중에 소재가 변하는 모습을 실시간으로 관찰하는 오페란도(operando) TEM 연구에 집중하고 있습니다.',
 'Explore our research':'연구 둘러보기','Join the lab':'연구실 지원하기',
