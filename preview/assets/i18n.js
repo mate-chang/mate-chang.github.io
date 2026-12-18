@@ -193,6 +193,7 @@ const KO={
 'Strain maps of L2₁ precipitates in Al-Cr-Fe-Ni-Ti alloys. Acta Materialia (2021)':'Al-Cr-Fe-Ni-Ti 합금 내 L2₁ 석출물의 변형률 지도. Acta Materialia (2021)',
 'Machine-learning phase and orientation maps of Y:HfO₂. npj Computational Materials (2025)':'머신러닝으로 얻은 Y:HfO₂의 상·방위 지도. npj Computational Materials (2025)',
 'Paper':'논문','Lab life':'연구실 일상',
+'Microscale BTS portraits carved with a focused ion beam (SEM image). Applied Microscopy 49, 4 (2019)':'집속이온빔으로 새긴 마이크로 크기의 BTS 초상 (SEM 이미지). Applied Microscopy 49, 4 (2019)',
 'Conferences, workshops and everyday moments in the lab.':'학회, 워크숍, 그리고 연구실의 평범한 하루.',
 'Photos from conferences, workshops and lab events will appear here.':'학회, 워크숍, 연구실 행사 사진이 이곳에 올라갈 예정입니다.',
 'Pause slideshow':'자동 넘김 멈추기','Play slideshow':'자동 넘김 재생','Microscope images':'현미경 이미지','Lab life photos':'연구실 일상 사진',
