@@ -8,7 +8,7 @@
 <meta name="description" content="Images and movies from M.A.T.E. Lab's transmission electron microscopes, and photos of lab life.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20">
+<link rel="stylesheet" href="assets/site.css?v=21">
 <style>
 .gs{margin-bottom:clamp(40px,6vw,72px)}
 .gh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
@@ -43,7 +43,7 @@ dialog form button{width:44px;height:44px;border-radius:50%;border:0;background:
 </div></section>
 <dialog id="dl"><form method="dialog"><button aria-label="Close">✕</button></form><div id="dlm"></div><p id="dlc"></p></dialog>
 <footer id="site-f"></footer>
-<script src="assets/site.js?v=20"></script>
+<script src="assets/site.js?v=21"></script>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -51,6 +51,7 @@ const M=window.MEDIA;
 /* [image, caption, DOI or '' , 'vid' for movies] */
 const G=[
 ['assets/media/2021_NPGAsia_skyrmion_2x.mp4','Lorentz TEM movie of a dense Néel-type skyrmion lattice (2× speed). NPG Asia Materials (2020)','10.1038/s41427-020-00270-z','vid'],
+['assets/media/g_bfo_lsmo_prl.webp','Octahedral tilts suppressed at a BiFeO₃/LSMO interface, atomic-resolution STEM. Physical Review Letters 105, 087204 (2010)','10.1103/physrevlett.105.087204'],
 ['assets/media/2024_EES_highlight.webp','LSM/YSZ interface in a solid oxide electrolysis cell with strain maps. Energy & Environmental Science (2024)','10.1039/d4ee00896k'],
 [M.g_lao_sto,'LaAlO₃/SrTiO₃ heterostructure. Applied Microscopy 51, 1 (2021)',''],
 ['assets/media/2026_AdvSci_highlight.webp','SEM and EDS maps of a degraded SOFC air electrode. Advanced Science (2026)','10.1002/advs.202516807'],

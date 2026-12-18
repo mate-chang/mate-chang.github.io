@@ -194,6 +194,7 @@ const KO={
 'Strain maps of L2₁ precipitates in Al-Cr-Fe-Ni-Ti alloys. Acta Materialia (2021)':'Al-Cr-Fe-Ni-Ti 합금 내 L2₁ 석출물의 변형률 지도. Acta Materialia (2021)',
 'Machine-learning phase and orientation maps of Y:HfO₂. npj Computational Materials (2025)':'머신러닝으로 얻은 Y:HfO₂의 상·방위 지도. npj Computational Materials (2025)',
 'Paper':'논문','Lab life':'연구실 일상',
+'Octahedral tilts suppressed at a BiFeO₃/LSMO interface, atomic-resolution STEM. Physical Review Letters 105, 087204 (2010)':'BiFeO₃/LSMO 계면에서 억제된 산소 팔면체 기울기, 원자 분해능 STEM. Physical Review Letters 105, 087204 (2010)',
 'CVD graphene annealed at 400 °C: grain map by dark-field TEM. Applied Microscopy 45, 23–31 (2015)':'400 °C로 어닐링한 CVD 그래핀의 암시야 TEM 결정립 지도. Applied Microscopy 45, 23–31 (2015)',
 'Icosahedral quasicrystal frozen in a bulk metallic glass, near a shear band (TEM). Materials & Design 138, 129–139 (2018)':'벌크 비정질 합금 속에 얼어붙은 정이십면체 준결정과 전단띠 (TEM). Materials & Design 138, 129–139 (2018)',
 'Graphene oxide at atomic resolution. Carbon 91, 178–187 (2015)':'원자 분해능으로 본 산화 그래핀. Carbon 91, 178–187 (2015)',
