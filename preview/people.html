@@ -8,7 +8,7 @@
 <meta name="description" content="The people of M.A.T.E. Lab at KIST: the principal investigator Hye Jung Chang, current members and alumni.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=34">
+<link rel="stylesheet" href="assets/site.css?v=36">
 <style>
 .prof{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .prof .ph{border-radius:28px;overflow:hidden;background:var(--soft);aspect-ratio:4/5}
@@ -57,6 +57,14 @@
 .at tr:last-child td{border-bottom:0}
 .at td:first-child{font-weight:600}
 .at td.e{color:var(--mut);text-align:center}
+.ptw{max-width:900px}
+.ptabs{display:flex;flex-wrap:wrap;gap:8px;padding:6px;background:var(--card);border-radius:999px;box-shadow:var(--shadow);width:fit-content;max-width:100%}
+.ptabs button{font:inherit;font-size:17px;font-weight:600;padding:12px 24px;border:0;border-radius:999px;background:transparent;color:var(--mut);cursor:pointer}
+.ptabs button:hover{color:var(--ink)}
+.ptabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.ptabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:560px){.ptabs{gap:2px;flex-wrap:nowrap}.ptabs button{font-size:14px;padding:9px 12px;white-space:nowrap}}
+@media(max-width:380px){.ptabs{flex-wrap:wrap;border-radius:18px}}
 </style>
 </head>
 <body>
@@ -82,9 +90,15 @@
 </div>
 </div></section>
 
-<section class="band soft"><div class="wrap cols">
-<div><h2>Experience</h2><ul class="tl" id="exp"></ul></div>
-<div><h2>Education</h2><ul class="tl" id="edu"></ul></div>
+<section class="band soft"><div class="wrap ptw">
+<div class="ptabs" role="tablist" aria-label="Career">
+<button role="tab" id="t-exp" aria-controls="p-exp" aria-selected="true">Experience</button>
+<button role="tab" id="t-edu" aria-controls="p-edu" aria-selected="false" tabindex="-1">Education</button>
+<button role="tab" id="t-act" aria-controls="p-act" aria-selected="false" tabindex="-1">Professional activities</button>
+</div>
+<div role="tabpanel" id="p-exp" aria-labelledby="t-exp"><ul class="tl" id="exp"></ul></div>
+<div role="tabpanel" id="p-edu" aria-labelledby="t-edu" hidden><ul class="tl" id="edu"></ul></div>
+<div role="tabpanel" id="p-act" aria-labelledby="t-act" hidden><ul class="tl" id="act"></ul></div>
 </div>
 </section>
 
@@ -97,7 +111,7 @@
 <div class="at"><table><thead><tr><th>Name</th><th>Degree</th><th>Year</th><th>Research topic</th><th>Current position</th></tr></thead><tbody id="alu"></tbody></table></div>
 </div></section>
 <footer id="site-f"></footer>
-<script src="assets/site.js?v=34"></script>
+<script src="assets/site.js?v=36"></script>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -114,6 +128,11 @@ const EXP=[
 const EDU=[['2008','Ph.D., Materials Science and Engineering','Yonsei University, Seoul'],['2004','M.S., Materials Science and Engineering','Yonsei University, Seoul'],['2002','B.S., Materials Science and Engineering','Yonsei University, Seoul']];
 
 document.getElementById('exp').innerHTML=EXP.map(li).join('');
+const ACT=[['2017 – present','Associate Editor, Applied Microscopy',''],['2014 – present','Board Member, Korean Society of Microscopy',''],['2024 – 2025','Chair, Women Special Session Committee, Korean Institute of Metals and Materials','']];
+document.getElementById('act').innerHTML=ACT.map(li).join('');
+const TB=[...document.querySelectorAll('.ptabs [role=tab]')];
+const sel=t=>{TB.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on});};
+TB.forEach((b,i)=>{b.addEventListener('click',()=>sel(b));b.addEventListener('keydown',e=>{const d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(d){const n=TB[(i+d+TB.length)%TB.length];sel(n);n.focus();}})});
 document.getElementById('edu').innerHTML=EDU.map(li).join('');
 /* Members: edit this list to add or move people. photo = key in MEDIA (assets/site.js) */
 const MEM=[
