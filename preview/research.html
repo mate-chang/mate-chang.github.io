@@ -109,7 +109,7 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 @media(max-width:860px){.cov{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 @media(max-width:480px){.cov{grid-template-columns:minmax(0,1fr)}.cov .im{max-width:300px;margin:0 auto;width:100%}}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=45">
+<link rel="stylesheet" href="assets/site.css?v=46">
 </head>
 <body>
 <header id="site-h"></header>
@@ -180,8 +180,8 @@ aside select,#sort{height:44px;border-radius:12px;border:1px solid var(--line);b
 </div></section>
 <footer id="site-f"></footer>
 <div class="toast" id="toast" role="status"></div>
-<script src="assets/site.js?v=45"></script>
-<script src="data/site-data.js?v=7"></script>
+<script src="assets/site.js?v=46"></script>
+<script src="data/site-data.js?v=8"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -214,7 +214,7 @@ async function loadPubs(){let L=[];
 try{const r={results:window.OA||[]};
 const inc=new Set(INL.inc),nw=new Set(INL.new);
 L=r.results.filter(w=>inc.has(w.id.split('/').pop())).map(w=>{const b=w.biblio||{},id=w.id.split('/').pop();let pi=null;
-const au=w.authorships.map((a,k)=>{const n=(a.author&&a.author.display_name)||a.raw_author_name||'?';if(((a.author&&a.author.id)||'').endsWith('A5047225732'))pi=[k,a.is_corresponding];return n+(a.is_corresponding?'*':'')});
+const au=w.authorships.map((a,k)=>{const n=(a.author&&a.author.display_name)||a.raw_author_name||'?';if(/A5047225732|A5124664860|A5161220180$/.test((a.author&&a.author.id)||''))pi=[k,a.is_corresponding];return n+(a.is_corresponding?'*':'')});
 const ab=inv(w.abstract_inverted_index);return {y:YR[(w.doi||'').replace('https://doi.org/','').toLowerCase()]||w.publication_year,t:w.title.replace(/\s+/g,' '),a:au.join('; '),j:(w.primary_location&&w.primary_location.source&&w.primary_location.source.display_name)||'',v:b.volume||'',i:b.issue||'',p:(b.first_page||'')+(b.last_page&&b.last_page!=b.first_page?'-'+b.last_page:''),doi:(w.doi||'').replace('https://doi.org/',''),role:pi&&pi[1]?'Corresponding':(pi&&pi[0]==0?'First author':'Co-author'),c:w.cited_by_count,ab:ab.length>700?ab.slice(0,700)+'…':ab,oa:(w.open_access&&w.open_access.is_oa&&w.open_access.oa_url)||'',new:nw.has(id),_s:w.title+' '+ab}})}catch(e){$('#cnt').textContent='Live data could not load; showing the saved list.'}
 L=L.concat(INL.extra.map(x=>Object.assign({ab:'',oa:'',new:false,_s:x.t},x)));
 const OPX=['10.1039/d0ee01680b','10.1039/d4ta02923b','10.1039/d3ta05534e','10.1039/d4ee00896k','10.1021/acsnano.5c04851','10.1002/advs.202516807'];
