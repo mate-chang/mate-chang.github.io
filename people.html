@@ -8,7 +8,7 @@
 <meta name="description" content="The people of M.A.T.E. Lab at KIST: the principal investigator Hye Jung Chang, current members and alumni.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=41">
+<link rel="stylesheet" href="assets/site.css?v=44">
 <style>
 .prof{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .prof .ph{border-radius:28px;overflow:hidden;background:var(--soft);aspect-ratio:4/5}
@@ -94,7 +94,7 @@
 <div class="ptabs" role="tablist" aria-label="Career">
 <button role="tab" id="t-exp" aria-controls="p-exp" aria-selected="true">Experience</button>
 <button role="tab" id="t-edu" aria-controls="p-edu" aria-selected="false" tabindex="-1">Education</button>
-<button role="tab" id="t-act" aria-controls="p-act" aria-selected="false" tabindex="-1">Professional activities</button>
+<button role="tab" id="t-act" aria-controls="p-act" aria-selected="false" tabindex="-1">Current Service</button>
 </div>
 <div role="tabpanel" id="p-exp" aria-labelledby="t-exp"><ul class="tl" id="exp"></ul></div>
 <div role="tabpanel" id="p-edu" aria-labelledby="t-edu" hidden><ul class="tl" id="edu"></ul></div>
@@ -111,15 +111,15 @@
 <div class="at"><table><thead><tr><th>Name</th><th>Degree</th><th>Year</th><th>Research topic</th><th>Current position</th></tr></thead><tbody id="alu"></tbody></table></div>
 </div></section>
 <footer id="site-f"></footer>
-<script src="assets/site.js?v=41"></script>
+<script src="assets/site.js?v=44"></script>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const li=([y,b,s])=>`<li><div class="y">${esc(y)}</div><div><b>${esc(b)}</b>${s?`<span>${esc(s)}</span>`:''}</div></li>`;
 const EXP=[
-['2023','Visiting Researcher, Ludwig-Maximilians-Universität München, Germany',''],
 ['2018 – present','Principal Researcher, Center for Hydrogen Energy Materials, KIST','TEM analysis of structural, electronic, magnetic and energy materials'],
 ['2012 – present','Associate Professor, Division of Nano Convergence, University of Science and Technology (UST)','Teaches microstructural analysis by transmission electron microscopy'],
+['2023','Visiting Researcher, Ludwig-Maximilians-Universität München, Germany',''],
 ['2010 – 2018','Senior Researcher, Center for Advanced Analysis, KIST','Nanostructure analysis of structural, electronic and magnetic materials'],
 ['2008 – 2010','Postdoctoral Research Associate, Materials Science and Technology Division, Oak Ridge National Laboratory, USA','In-situ STM/STEM studies of ferroelectrics; atomic and electronic structure of multiferroic BiFeO₃ films'],
 ['2008.03 – 2008.08','Postdoctoral Researcher, Yonsei University, Republic of Korea','TEM analysis of metallic glasses and Mg–Zn–Y alloys'],
@@ -128,7 +128,7 @@ const EXP=[
 const EDU=[['2008','Ph.D., Materials Science and Engineering','Yonsei University, Seoul'],['2004','M.S., Materials Science and Engineering','Yonsei University, Seoul'],['2002','B.S., Materials Science and Engineering','Yonsei University, Seoul']];
 
 document.getElementById('exp').innerHTML=EXP.map(li).join('');
-const ACT=[['2017 – present','Associate Editor, Applied Microscopy',''],['2014 – present','Board Member, Korean Society of Microscopy',''],['2024 – 2025','Chair, Women Special Session Committee, Korean Institute of Metals and Materials','']];
+const ACT=[['2017 – present','Associate Editor, Applied Microscopy',''],['2014 – present','Director, Editorial Committee, Korean Society of Microscopy',''],['2020 – present','Committee Member, Korean Institute of Metals and Materials','']];
 document.getElementById('act').innerHTML=ACT.map(li).join('');
 const TB=[...document.querySelectorAll('.ptabs [role=tab]')];
 const sel=t=>{TB.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on});};
