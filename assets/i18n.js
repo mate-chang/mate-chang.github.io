@@ -171,7 +171,7 @@ const KO={
 
 // people
 'The principal investigator, current members and alumni of M.A.T.E. Lab.':'M.A.T.E. Lab의 책임연구원, 현재 구성원, 졸업생을 소개합니다.',
-'Principal Investigator':'책임연구원','Dr. Hye Jung Chang':'장혜정','Hye Jung Chang':'장혜정','Dr. Haneul Choi':'최하늘','Jin Hyeong Choi':'최진형',
+'Principal Investigator':'책임연구원','Dr. Hye Jung Chang':'장혜정','Hye Jung Chang':'장혜정','Dr. Haneul Choi':'최하늘','Dr. Dongho Kim':'김동호','Proton conducting cells':'양성자 전도성 셀','Jin Hyeong Choi':'최진형',
 'Principal Researcher, Center for Hydrogen Energy Materials, KIST':'KIST 수소에너지소재연구센터 책임연구원',
 'Associate Professor, Division of Nano Convergence, University of Science and Technology (UST)':'과학기술연합대학원대학교(UST) 나노융합 전공 부교수',
 'Dr. Hye Jung Chang is a materials scientist whose research centers on advanced electron microscopy to understand the structure–property relationships of complex materials. She uses operando TEM to investigate electrochemical degradation mechanisms in solid oxide cells under realistic operating conditions. Her broader work includes high-resolution analysis of magnetic skyrmions, ferroelectrics and high-entropy alloys to explore their magnetic, electric and mechanical properties at the nanoscale.':'장혜정 박사는 첨단 전자현미경으로 복잡한 소재의 구조–물성 관계를 밝히는 재료과학자입니다. operando TEM으로 실제 작동 조건에서 고체산화물 셀의 전기화학적 열화 메커니즘을 연구하고 있습니다. 또한 자기 스커미온, 강유전체, 고엔트로피 합금을 고분해능으로 분석해 나노 스케일에서의 자기적·전기적·기계적 특성을 탐구합니다.',
