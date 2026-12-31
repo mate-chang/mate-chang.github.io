@@ -8,7 +8,7 @@
 <meta name="description" content="The people of M.A.T.E. Lab at KIST: the principal investigator Hye Jung Chang, current members and alumni.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=68">
+<link rel="stylesheet" href="assets/site.css?v=70">
 <style>
 .prof{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .prof .ph{border-radius:28px;overflow:hidden;background:var(--soft);aspect-ratio:4/5}
@@ -111,7 +111,7 @@
 <div class="at"><table><thead><tr><th>Name</th><th>Degree</th><th>Year</th><th>Research topic</th><th>Current position</th></tr></thead><tbody id="alu"></tbody></table></div>
 </div></section>
 <footer id="site-f"></footer>
-<script src="assets/site.js?v=68"></script>
+<script src="assets/site.js?v=70"></script>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -138,12 +138,13 @@ document.getElementById('edu').innerHTML=EDU.map(li).join('');
 const MEM=[
 {n:'Dr. Haneul Choi',photo:'m_choi_haneul',role:'Postdoctoral Researcher',lines:['Center for Hydrogen Energy Materials, KIST','Ph.D., Materials Science and Engineering, Yonsei University'],mail:'chn@kist.re.kr',ri:['S/TEM','Operando TEM','Solid oxide cells','Thin films']},
 {n:'Dr. Dongho Kim',photo:'m_kim_dongho',role:'Postdoctoral Researcher',lines:['Ph.D., Materials Science and Engineering, KAIST','M.S., Materials Science and Engineering, KAIST'],mail:'dhkim@kist.re.kr',ri:['S/TEM','Proton conducting cells']},
-{n:'Jin Hyeong Choi',photo:'m_choi_jinhyeong',role:'Ph.D. Candidate',lines:['Center for Hydrogen Energy Materials, KIST','Co-advisor: Prof. WooChul Jung, Seoul National University','M.S., Materials Science and Engineering, Dongguk University'],mail:'choi17@kist.re.kr',ri:['S/TEM','Operando TEM','Solid oxide cells']}];
+{n:'Jin Hyeong Choi',photo:'m_choi_jinhyeong',role:'Ph.D. Candidate',lines:['Center for Hydrogen Energy Materials, KIST','Co-advisor: Prof. WooChul Jung, Seoul National University','M.S., Materials Science and Engineering, Dongguk University'],mail:'choi17@kist.re.kr',ri:['S/TEM','Operando TEM','Solid oxide cells']},
+{n:'Hyeonhee Yi',photo:'m_yi_hyeonhee',role:'M.S. Candidate',lines:[],mail:'093957@kist.re.kr',ri:[]}];
 /* Alumni: {n:name, d:degree (M.S., Ph.D., Postdoc, Intern), y:year left, t:research topic, p:current position} */
 const ALUMNI=[{n:'Khalil Mansha',d:'M.S.',y:2026,t:'High-entropy alloys',p:''}];
 document.getElementById('alu').innerHTML=ALUMNI.length?ALUMNI.slice().sort((a,b)=>b.y-a.y).map(a=>`<tr><td>${esc(a.n)}</td><td>${esc(a.d||'-')}</td><td>${esc(a.y||'-')}</td><td>${esc(a.t||'-')}</td><td>${esc(a.p||'-')}</td></tr>`).join(''):'<tr><td class="e" colspan="5">Alumni will be listed here.</td></tr>';
 const M=window.MEDIA;
-document.getElementById('cur').innerHTML=MEM.map((m,i)=>`<article class="mc"><div class="pf"><img src="${esc(M[m.photo]||'')}" alt="${esc(m.n)}" loading="lazy"></div><h3>${esc(m.n)}</h3><div class="role">${esc(m.role)}</div><div class="ri">${m.ri.map(r=>`<span>${esc(r)}</span>`).join('')}</div><a class="ml" href="mailto:${esc(m.mail)}">${esc(m.mail)}</a>${m.lines.length?`<button type="button" aria-expanded="false" aria-controls="md${i}">Details</button><ul id="md${i}" hidden>${m.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}</article>`).join('');
+document.getElementById('cur').innerHTML=MEM.map((m,i)=>`<article class="mc"><div class="pf"><img src="${esc(M[m.photo]||'')}" alt="${esc(m.n)}" loading="lazy"></div><h3>${esc(m.n)}</h3><div class="role">${esc(m.role)}</div><div class="ri">${m.ri.map(r=>`<span>${esc(r)}</span>`).join('')}</div>${m.mail?`<a class="ml" href="mailto:${esc(m.mail)}">${esc(m.mail)}</a>`:''}${m.lines.length?`<button type="button" aria-expanded="false" aria-controls="md${i}">Details</button><ul id="md${i}" hidden>${m.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}</article>`).join('');
 document.getElementById('cur').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const u=document.getElementById(b.getAttribute('aria-controls'));u.hidden=!u.hidden;b.setAttribute('aria-expanded',!u.hidden);b.textContent=u.hidden?'Details':'Close'});
 
 }

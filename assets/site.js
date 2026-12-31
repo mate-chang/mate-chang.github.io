@@ -6,7 +6,7 @@ const W='https://static.wixstatic.com/media/';
 const MEDIA={
  logo:W+'4fbab6_77686caeb14e4e57b6efb0b6c39ffc43~mv2.png',
  pi:W+'4fbab6_f018b163e53a41cbb3a3c2163050dccc~mv2.png',
- m_kim_dongho:'assets/media/m_kim_dongho.webp',m_choi_haneul:W+'4fbab6_54c5a5802f45459e8fbccc8f5f492e1a~mv2.jpg',
+ m_yi_hyeonhee:'assets/media/m_yi_hyeonhee.webp',m_kim_dongho:'assets/media/m_kim_dongho.webp',m_choi_haneul:W+'4fbab6_54c5a5802f45459e8fbccc8f5f492e1a~mv2.jpg',
  m_choi_jinhyeong:W+'4fbab6_7957e663dbed4379b7ffdd6be7bb7540~mv2.png',
  m_mansha:W+'4fbab6_73da01b09e10456a801cb4e91ff0ae0c~mv2.png',
  g_lao_sto:W+'4fbab6_7bdfc06974b44815b17db0c60eba2ab9~mv2.jpg',
@@ -17,7 +17,7 @@ const MEDIA={
  g_nano:W+'4fbab6_db1e2eb72ec24a579ec1009b020eb52d~mv2.jpg'
 };
 window.MEDIA=MEDIA;
-const BUILD=68; // bump with every publish so menu links skip stale cached pages
+const BUILD=70; // bump with every publish so menu links skip stale cached pages
 const NAV=[['index.html','Home'],['research.html','Research Library'],['people.html','People'],['gallery.html','Gallery'],['news.html','News']];
 const here=(location.pathname.split('/').pop()||'index.html');
 const h=document.getElementById('site-h');
@@ -45,4 +45,4 @@ if(f){f.className='sf';f.innerHTML=`<div class="wrap">
 document.querySelectorAll('img[data-m]').forEach(i=>{i.src=MEDIA[i.dataset.m]||''});
 }
 /* Korean translation layer (assets/i18n.js) */
-(function(){const s=document.createElement('script');s.src='assets/i18n.js?v=68';document.head.appendChild(s)})();
+(function(){const s=document.createElement('script');s.src='assets/i18n.js?v=70';document.head.appendChild(s)})();
