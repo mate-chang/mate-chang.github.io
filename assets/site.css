@@ -70,3 +70,4 @@ img{max-width:100%}
 .sh .lg{font-weight:600;min-width:64px;white-space:nowrap}
 html.ko body{font-family:Inter,'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;word-break:keep-all}
 html.ko-wait body{opacity:0;animation:kofade 0s 1.5s forwards}@keyframes kofade{to{opacity:1}}
+.sh .logo{flex-shrink:0}.sh .logo img{flex-shrink:0;max-width:none;object-fit:contain}
