@@ -8,7 +8,7 @@
 <meta name="description" content="The people of M.A.T.E. Lab at KIST: the principal investigator Hye Jung Chang, current members and alumni.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=73">
+<link rel="stylesheet" href="assets/site.css?v=74">
 <style>
 .prof{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .prof .ph{border-radius:28px;overflow:hidden;background:var(--soft);aspect-ratio:4/5}
@@ -111,7 +111,7 @@
 <div class="at"><table><thead><tr><th>Name</th><th>Degree</th><th>Year</th><th>Research topic</th><th>Current position</th></tr></thead><tbody id="alu"></tbody></table></div>
 </div></section>
 <footer id="site-f"></footer>
-<script src="assets/site.js?v=73"></script>
+<script src="assets/site.js?v=74"></script>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -139,7 +139,7 @@ const MEM=[
 {n:'Dr. Haneul Choi',photo:'m_choi_haneul',role:'Postdoctoral Researcher',lines:['Center for Hydrogen Energy Materials, KIST','Ph.D., Materials Science and Engineering, Yonsei University'],mail:'chn@kist.re.kr',ri:['S/TEM','Operando TEM','Solid oxide cells','Thin films']},
 {n:'Dr. Dongho Kim',photo:'m_kim_dongho',role:'Postdoctoral Researcher',lines:['Center for Hydrogen Energy Materials, KIST','Ph.D., Materials Science and Engineering, KAIST','M.S., Materials Science and Engineering, KAIST'],mail:'dhkim@kist.re.kr',ri:['S/TEM','Proton conducting cells']},
 {n:'Jin Hyeong Choi',photo:'m_choi_jinhyeong',role:'Ph.D. Candidate',lines:['Center for Hydrogen Energy Materials, KIST','Co-advisor: Prof. WooChul Jung, Seoul National University','M.S., Materials Science and Engineering, Dongguk University'],mail:'choi17@kist.re.kr',ri:['S/TEM','Operando TEM','Solid oxide cells']},
-{n:'Hyeonhee Yi',photo:'m_yi_hyeonhee',role:'M.S. Candidate',lines:[],mail:'093957@kist.re.kr',ri:[]}];
+{n:'Hyeonhee Yi',photo:'m_yi_hyeonhee',role:'M.S. Candidate',lines:['Center for Hydrogen Energy Materials, KIST'],mail:'093957@kist.re.kr',ri:['Proton conducting cells']}];
 /* Alumni: {n:name, d:degree (M.S., Ph.D., Postdoc, Intern), y:year left, t:research topic, p:current position} */
 const ALUMNI=[{n:'Khalil Mansha',d:'M.S.',y:2026,t:'High-entropy alloys',p:''}];
 document.getElementById('alu').innerHTML=ALUMNI.length?ALUMNI.slice().sort((a,b)=>b.y-a.y).map(a=>`<tr><td>${esc(a.n)}</td><td>${esc(a.d||'-')}</td><td>${esc(a.y||'-')}</td><td>${esc(a.t||'-')}</td><td>${esc(a.p||'-')}</td></tr>`).join(''):'<tr><td class="e" colspan="5">Alumni will be listed here.</td></tr>';
