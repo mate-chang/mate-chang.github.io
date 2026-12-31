@@ -7,7 +7,7 @@
 const KO={
 // header / footer
 'Materials Analysis using Transmission Electron-microscopy':'투과전자현미경 기반 소재 분석 연구실',
-'Home':'홈','Research Library':'연구 라이브러리','People':'구성원','Gallery':'갤러리','News':'소식','Menu':'메뉴',
+'Home':'홈','Research Library':'연구 라이브러리','Research':'연구 라이브러리','People':'구성원','Gallery':'갤러리','News':'소식','Menu':'메뉴',
 'M.A.T.E. Lab home':'M.A.T.E. Lab 홈','Main':'주 메뉴',
 'Switch to dark background':'어두운 배경으로 보기','Switch to light background':'밝은 배경으로 보기',
 'Korea Institute of Science and Technology (KIST)':'한국과학기술연구원 (KIST)',

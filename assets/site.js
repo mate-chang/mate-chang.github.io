@@ -17,8 +17,8 @@ const MEDIA={
  g_nano:W+'4fbab6_db1e2eb72ec24a579ec1009b020eb52d~mv2.jpg'
 };
 window.MEDIA=MEDIA;
-const BUILD=72; // bump with every publish so menu links skip stale cached pages
-const NAV=[['index.html','Home'],['research.html','Research Library'],['people.html','People'],['gallery.html','Gallery'],['news.html','News']];
+const BUILD=73; // bump with every publish so menu links skip stale cached pages
+const NAV=[['index.html','Home'],['research.html','Research'],['people.html','People'],['gallery.html','Gallery'],['news.html','News']];
 const here=(location.pathname.split('/').pop()||'index.html');
 const h=document.getElementById('site-h');
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
@@ -45,4 +45,4 @@ if(f){f.className='sf';f.innerHTML=`<div class="wrap">
 document.querySelectorAll('img[data-m]').forEach(i=>{i.src=MEDIA[i.dataset.m]||''});
 }
 /* Korean translation layer (assets/i18n.js) */
-(function(){const s=document.createElement('script');s.src='assets/i18n.js?v=72';document.head.appendChild(s)})();
+(function(){const s=document.createElement('script');s.src='assets/i18n.js?v=73';document.head.appendChild(s)})();
